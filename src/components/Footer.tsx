@@ -1,6 +1,7 @@
 "use client";
 
 import HalftoneWordmarkFooter, { type FooterColumn } from "@/components/ui/halftone-wordmark-footer";
+import { openCookieSettings } from "@/lib/consent";
 
 const COLUMNS: FooterColumn[] = [
   {
@@ -28,6 +29,7 @@ const COLUMNS: FooterColumn[] = [
       { label: "Terms", href: "/terms" },
       { label: "Privacy", href: "/privacy" },
       { label: "Security", href: "/security" },
+      { label: "Cookie settings", onClick: openCookieSettings },
     ],
   },
 ];

@@ -28,6 +28,8 @@ export type HalftonePreset = "night" | "paper" | "ember" | "cobalt"
 export interface FooterLink {
   label: string
   href?: string
+  /** Runs instead of following the link. */
+  onClick?: () => void
 }
 
 export interface FooterColumn {
@@ -479,7 +481,19 @@ export default function HalftoneWordmarkFooter({
             <ul>
               {col.links.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href || "#"}>{l.label}</a>
+                  <a
+                    href={l.href || "#"}
+                    role={l.onClick ? "button" : undefined}
+                    onClick={
+                      l.onClick &&
+                      ((event) => {
+                        event.preventDefault()
+                        l.onClick?.()
+                      })
+                    }
+                  >
+                    {l.label}
+                  </a>
                 </li>
               ))}
             </ul>

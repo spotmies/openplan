@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter_Tight } from "next/font/google";
-import Script from "next/script";
 import Providers from "@/components/Providers";
+import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
 
 // Display/text face: Inter Tight (tight, premium grotesk). Mono: Geist Mono for labels and buttons.
@@ -16,8 +16,6 @@ const mono = Geist_Mono({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
 });
-
-const GA_ID = "G-8Z892GP5SK";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://openplan.ai"),
@@ -65,13 +63,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <Providers>{children}</Providers>
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
-        </Script>
+        {/* Cookie banner; analytics loads only after Accept. */}
+        <CookieConsent />
       </body>
     </html>
   );
