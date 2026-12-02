@@ -130,16 +130,6 @@ const Contact = () => {
                 </a>
               </div>
 
-              <div className="flex items-center gap-3">
-                <Phone className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground flex-shrink-0" />
-                <a
-                  className="text-xs sm:text-sm hover:underline text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded"
-                  href="tel:+918019933883"
-                >
-                  +91 8341980196
-                </a>
-              </div>
-
               <div className="flex items-start gap-3 pt-2">
                 <Clock className="h-4 w-4 sm:h-5 sm:w-5 mt-1 text-muted-foreground flex-shrink-0" />
                 <div>
