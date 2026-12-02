@@ -10,7 +10,7 @@ const TermsPage = () => (
     title="Terms of Use"
     intro={[
       <>OpenPlan AI · Effective 25 November 2026 · Version 1.0 (initial)</>,
-      <>These Terms are an agreement between you and <strong>Velmond Labs Private Limited</strong>, registered at Lawsonbay Colony, MVP Sector 11, Visakhapatnam, Andhra Pradesh, India (“<strong>OpenPlan</strong>”, “we”, “us”). They apply to OpenPlan AI, our web app, admin tools, APIs and related services (the “<strong>Service</strong>”). By creating an account, accepting an invitation or using the Service, you agree to these Terms and to our <Link href="/privacy">Privacy Notice</Link>.</>,
+      <>These Terms are an agreement between you and <strong>Velmond Labs Private Limited</strong>, registered at No.74, MASS Complex, 15th Cross Road, 3rd Floor J.P Nagar 3rd Phase, Sarakki Industrial Layout, Bangalore, Karnataka, India - 560078 (“<strong>OpenPlan</strong>”, “we”, “us”). They apply to OpenPlan AI, our web app, admin tools, APIs and related services (the “<strong>Service</strong>”). By creating an account, accepting an invitation or using the Service, you agree to these Terms and to our <Link href="/privacy">Privacy Notice</Link>.</>,
     ]}
   >
     <LegalPartNav links={[{ href: "#part-a", label: "A. General Terms of Use" }, { href: "#part-b", label: "B. Workspace and Subscription Terms" }, { href: "#part-c", label: "C. AI Terms of Use" }]} />
@@ -99,7 +99,7 @@ const TermsPage = () => (
     <LegalSection n={12} title="Changes, Supplementary Agreements, Place of Jurisdiction, Applicable Law">
       <p><strong>Changes.</strong> We may update these Terms. We post the new version with a new date and tell you in the app or by email at least 30 days before changes that matter to you take effect. If you keep using the Service afterwards, you accept them.</p>
       <p><strong>Supplementary agreements.</strong> These Terms, the Privacy Notice and, where it applies, the Data Processing Addendum are the whole agreement on the Service. If a part is invalid, the rest applies. Not enforcing a right straight away is not a waiver. You may not transfer these Terms without consent; we may transfer them in a merger or sale of our business. Notices go to your account email or appear in the app.</p>
-      <p><strong>Jurisdiction and law.</strong> These Terms are governed by the laws of India. The courts at Visakhapatnam, Andhra Pradesh have exclusive jurisdiction.</p>
+      <p><strong>Jurisdiction and law.</strong> These Terms are governed by the laws of India.</p>
     </LegalSection>
 
     <LegalPart id="part-b" title="B. Workspace and Subscription Terms" />
@@ -190,7 +190,7 @@ const TermsPage = () => (
     <LegalPart title="Contact" />
 
     <LegalCallout>
-      <p><strong>Velmond Labs Private Limited</strong><br />Lawsonbay Colony, MVP Sector 11, Visakhapatnam, Andhra Pradesh, India<br />Support: <a href="mailto:support@openplanai.com">support@openplanai.com</a><br />Legal and privacy: info@openplanai.com</p>
+      <p><strong>Velmond Labs Private Limited</strong><br />No.74, MASS Complex, 15th Cross Road, 3rd Floor J.P Nagar 3rd Phase, Sarakki Industrial Layout, Bangalore, Karnataka, India - 560078<br />Support: <a href="mailto:support@openplanai.com">support@openplanai.com</a><br />Legal and privacy: info@openplanai.com</p>
     </LegalCallout>
   </LegalPage>
 );

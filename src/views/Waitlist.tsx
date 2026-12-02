@@ -14,13 +14,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CheckCircle, Zap, Shield, Users } from "lucide-react";
+import { CheckCircle, ExternalLink, Zap, Shield, Users } from "lucide-react";
 import { LIMITS, stripMarkup } from "@/lib/sanitize";
 import { submitToGoogleSheets, fetchWaitlistCount } from "@/lib/googleSheets";
 import CaptchaField from "@/components/CaptchaField";
-import CalendlyEmbed from "@/components/CalendlyEmbed";
-
-const CALENDLY_URL = "https://calendly.com/sekhar-javvadi/introduction-meeting";
+import { BOOKING_URL, openBookingInNewTab } from "@/lib/booking";
 
 interface WaitlistFormData {
   name: string;
@@ -85,7 +83,7 @@ const Waitlist = () => {
   const [captchaToken, setCaptchaToken] = useState("");
   const [captchaResetTrigger, setCaptchaResetTrigger] = useState(0);
   const [applicationCount, setApplicationCount] = useState<number | null>(null);
-  const [submittedInfo, setSubmittedInfo] = useState<{ name: string; email: string } | null>(null);
+  const [bookingTabBlocked, setBookingTabBlocked] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -151,12 +149,12 @@ const Waitlist = () => {
 
     try {
       await submitToGoogleSheets("waitlist", { ...formData, captchaToken });
-      setSubmittedInfo({ name: formData.name, email: formData.email });
       setFormData({ name: "", email: "", mobile: "", company: "", industry: "", message: "" });
       setCaptchaResetTrigger((prev) => prev + 1);
       setSubmitStatus("success");
       setApplicationCount((prev) => (prev !== null ? prev + 1 : prev));
       setTimeout(() => fetchWaitlistCount().then(setApplicationCount), 1500);
+      setBookingTabBlocked(!openBookingInNewTab());
     } catch (error) {
       setSubmitStatus("error");
       setSubmitErrorMessage(
@@ -222,24 +220,32 @@ const Waitlist = () => {
                   <CheckCircle className="h-12 w-12 text-green-400" />
                   <h2 className="text-xl font-semibold">You're on the list!</h2>
                   <p className="text-muted-foreground max-w-sm">
-                    Thanks for signing up. Want to skip the line? Grab a time below to talk to our
-                    team directly.
+                    {bookingTabBlocked
+                      ? "Thanks for signing up. Click below to open the booking calendar in a new tab."
+                      : "Thanks for signing up. The booking calendar has opened in a new tab."}
                   </p>
-
-                  <div className="w-full mt-2">
-                    <CalendlyEmbed url={CALENDLY_URL} prefill={submittedInfo ?? undefined} />
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <Button asChild>
+                      <a
+                        href={BOOKING_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open booking calendar
+                        <ExternalLink className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        setSubmitStatus("idle");
+                        setBookingTabBlocked(false);
+                      }}
+                    >
+                      Submit another response
+                    </Button>
                   </div>
-
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                      setSubmitStatus("idle");
-                      setSubmittedInfo(null);
-                    }}
-                  >
-                    Submit another response
-                  </Button>
                 </div>
               ) : (
                 <div className="space-y-4">

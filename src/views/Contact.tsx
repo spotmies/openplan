@@ -18,9 +18,7 @@ import React, { useState } from "react";
 import { submitToGoogleSheets } from "@/lib/googleSheets";
 import CaptchaField from "@/components/CaptchaField";
 import { LIMITS, stripMarkup } from "@/lib/sanitize";
-import CalendlyEmbed from "@/components/CalendlyEmbed";
-
-const CALENDLY_URL = "https://calendly.com/sekhar-javvadi/introduction-meeting";
+import { BOOKING_URL, openBookingInNewTab } from "@/lib/booking";
 
 const SUBJECTS = [
   { value: "general", label: "General Inquiry" },
@@ -40,7 +38,7 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [submitErrorMessage, setSubmitErrorMessage] = useState("");
-  const [submittedInfo, setSubmittedInfo] = useState<{ name: string; email: string } | null>(null);
+  const [bookingTabBlocked, setBookingTabBlocked] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,13 +60,13 @@ const Contact = () => {
         message,
         captchaToken,
       });
-      setSubmittedInfo({ name, email });
       setName("");
       setEmail("");
       setSubject("");
       setMessage("");
       setCaptchaResetTrigger((prev) => prev + 1);
       setSubmitStatus("success");
+      setBookingTabBlocked(!openBookingInNewTab());
     } catch (error) {
       setSubmitStatus("error");
       setSubmitErrorMessage(
@@ -83,11 +81,12 @@ const Contact = () => {
     }
   };
 
-  // OpenPlan office — Lawsonbay Colony, Visakhapatnam
-  const officeLat = 17.736605350057562;
-  const officeLng = 83.33851055308497;
-  const mapsEmbedUrl = `https://www.google.com/maps?q=${officeLat},${officeLng}&z=16&output=embed`;
-  const mapsDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${officeLat},${officeLng}`;
+  // OpenPlan office — J.P Nagar 3rd Phase, Bangalore
+  const officeAddressQuery = encodeURIComponent(
+    "No.74, MASS Complex, 15th Cross Road, 3rd Floor J.P Nagar 3rd Phase, Sarakki Industrial Layout, Bangalore, Karnataka, India - 560078"
+  );
+  const mapsEmbedUrl = `https://www.google.com/maps?q=${officeAddressQuery}&z=16&output=embed`;
+  const mapsDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${officeAddressQuery}`;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -112,9 +111,11 @@ const Contact = () => {
                 <div>
                   <p className="text-sm sm:text-base font-medium">Registered Office : {/* Spotmies LLP */}Velmond Labs Private Limited</p>
                   <p className="text-xs sm:text-sm text-muted-foreground">
-                    Lawsonbay Colony, MVP Sector 11
+                    No.74, MASS Complex, 15th Cross Road,
                     <br />
-                    Visakhapatnam, Andhra Pradesh, India
+                    3rd Floor J.P Nagar 3rd Phase, Sarakki Industrial Layout,
+                    <br />
+                    Bangalore, Karnataka, India - 560078
                   </p>
                 </div>
               </div>
@@ -183,23 +184,32 @@ const Contact = () => {
                   <CheckCircle className="h-12 w-12 text-green-400" />
                   <h2 className="text-xl font-semibold">Thanks for reaching out!</h2>
                   <p className="text-muted-foreground max-w-sm">
-                    Our team will get back to you shortly. Want to talk sooner? Grab a time below.
+                    {bookingTabBlocked
+                      ? "Our team will get back to you shortly. Click below to open the booking calendar in a new tab."
+                      : "Our team will get back to you shortly. The booking calendar has opened in a new tab."}
                   </p>
-
-                  <div className="w-full mt-2">
-                    <CalendlyEmbed url={CALENDLY_URL} prefill={submittedInfo ?? undefined} />
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <Button asChild>
+                      <a
+                        href={BOOKING_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open booking calendar
+                        <ExternalLink className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        setSubmitStatus("idle");
+                        setBookingTabBlocked(false);
+                      }}
+                    >
+                      Send another message
+                    </Button>
                   </div>
-
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                      setSubmitStatus("idle");
-                      setSubmittedInfo(null);
-                    }}
-                  >
-                    Send another message
-                  </Button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit}>

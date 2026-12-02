@@ -1,7 +1,12 @@
 import React, { useState } from "react";
 
+export const BOOKING_URL = "https://calendar.app.google/mTou9BLPDVWgPcMx7";
+export const BOOKING_EMBED_URL =
+  "https://calendar.google.com/calendar/appointments/schedules/AcZssZ17KbQvYzxWBMVZe6cVxtQF7eB9Y2EkDRsdKIPEDKmNbe-cw5gZlBU2evLZIB3DjEg3XwADAs5t?gv=true";
+
 interface CalendlyEmbedProps {
   url: string;
+  embedUrl?: string;
   prefill?: {
     name?: string;
     email?: string;
@@ -10,19 +15,28 @@ interface CalendlyEmbedProps {
 }
 
 /**
- * Calendly inline scheduler as a plain iframe. It doesn't depend on Calendly's widget.js
- * (which could fail to initialise or leave a blank box), so it renders every time.
+ * Inline appointment scheduler rendered as a plain iframe so it loads reliably
+ * without relying on third-party widget scripts.
  */
-const CalendlyEmbed: React.FC<CalendlyEmbedProps> = ({ url, prefill, className }) => {
+const CalendlyEmbed: React.FC<CalendlyEmbedProps> = ({
+  url,
+  embedUrl,
+  prefill,
+  className,
+}) => {
   const [loaded, setLoaded] = useState(false);
 
-  const params = new URLSearchParams({
-    embed_type: "Inline",
-    hide_gdpr_banner: "1",
-  });
-  if (typeof window !== "undefined") params.set("embed_domain", window.location.hostname);
-  if (prefill?.name) params.set("name", prefill.name);
-  if (prefill?.email) params.set("email", prefill.email);
+  let iframeSrc = embedUrl ?? url;
+  if (!embedUrl && url.includes("calendly.com")) {
+    const params = new URLSearchParams({
+      embed_type: "Inline",
+      hide_gdpr_banner: "1",
+    });
+    if (typeof window !== "undefined") params.set("embed_domain", window.location.hostname);
+    if (prefill?.name) params.set("name", prefill.name);
+    if (prefill?.email) params.set("email", prefill.email);
+    iframeSrc = `${url}?${params.toString()}`;
+  }
 
   return (
     <div className={`relative mx-auto w-full max-w-[640px] ${className ?? ""}`}>
@@ -32,7 +46,7 @@ const CalendlyEmbed: React.FC<CalendlyEmbedProps> = ({ url, prefill, className }
         </div>
       )}
       <iframe
-        src={`${url}?${params.toString()}`}
+        src={iframeSrc}
         title="Schedule a meeting"
         loading="eager"
         onLoad={() => setLoaded(true)}

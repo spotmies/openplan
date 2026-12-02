@@ -8,7 +8,7 @@ const PrivacyPage = () => (
     title="Data Privacy Notice"
     intro={[
       <>Effective 25 November 2026 · Version 1.0 (initial)</>,
-      <>We (meaning <strong>OpenPlan AI</strong>, operated by Velmond Labs Private Limited, registered at Lawsonbay Colony, MVP Sector 11, Visakhapatnam, Andhra Pradesh, India) believe that protecting the security and privacy of your personal data is important. This notice explains how we collect, store, use, disclose and transfer (“process”) your personal data. What we collect depends on how you interact with us, the features you use, your location and applicable law.</>,
+      <>We (meaning <strong>OpenPlan AI</strong>, operated by Velmond Labs Private Limited, registered at No.74, MASS Complex, 15th Cross Road, 3rd Floor J.P Nagar 3rd Phase, Sarakki Industrial Layout, Bangalore, Karnataka, India - 560078) believe that protecting the security and privacy of your personal data is important. This notice explains how we collect, store, use, disclose and transfer (“process”) your personal data. What we collect depends on how you interact with us, the features you use, your location and applicable law.</>,
     ]}
   >
     <LegalCallout>
@@ -132,7 +132,7 @@ const PrivacyPage = () => (
 
     <LegalSection n={11} title="Data privacy contact">
       <LegalCallout>
-        <p><strong>Grievance Officer / Privacy contact</strong><br /><a href="mailto:info@openplanai.com">info@openplanai.com</a><br />Lawsonbay Colony, MVP Sector 11, Visakhapatnam, Andhra Pradesh, India</p>
+        <p><strong>Grievance Officer / Privacy contact</strong><br /><a href="mailto:info@openplanai.com">info@openplanai.com</a><br />No.74, MASS Complex, 15th Cross Road, 3rd Floor J.P Nagar 3rd Phase, Sarakki Industrial Layout, Bangalore, Karnataka, India - 560078</p>
         <p>General support: <a href="mailto:support@openplanai.com">support@openplanai.com</a></p>
       </LegalCallout>
     </LegalSection>
