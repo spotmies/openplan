@@ -33,6 +33,9 @@ const SecurityPage = () => (
       <p>
         If you discover a potential vulnerability in OpenPlan, we ask that you report it to us immediately so we can investigate and resolve it responsibly. We take security concerns seriously and value thoughtful, actionable reports from the community and our users.
       </p>
+      <p>
+        Email <a href="mailto:security@openplanai.com">security@openplanai.com</a>. Tell us what you found, where it happens and the steps to repeat it. Please do not open, change or share other people&apos;s data while testing.
+      </p>
     </LegalSection>
 
     <LegalNotes
