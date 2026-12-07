@@ -2,6 +2,7 @@
 
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -295,7 +296,11 @@ const Contact = () => {
                       {isSubmitting ? "Sending…" : "Send message →"}
                     </Button>
                     <p className="text-xs text-muted-foreground text-center">
-                      We respect your privacy. Your information is never shared.
+                      By sending this form, you agree that we use your details to contact you. See our{" "}
+                      <Link href="/privacy" target="_blank" className="underline underline-offset-4 hover:text-foreground">
+                        Privacy Notice
+                      </Link>{" "}
+                      for how we use and share them.
                     </p>
                   </div>
                 </form>
