@@ -30,7 +30,7 @@ const PrivacyPage = () => (
           <tr><td>Push notifications</td><td>Browser notification address, device type</td><td>Send notifications you turn on</td></tr>
           <tr><td>Technical logs and error reports</td><td>API logs (emails and tokens masked), error reports with user ID only</td><td>Run the service, fix bugs</td></tr>
           <tr><td>Staff and admin logs</td><td>Actions by OpenPlan staff in our admin console, with IP and browser</td><td>Keep an accountable record of staff actions</td></tr>
-          <tr><td>Website visitors</td><td>Analytics cookies and IP address (only if you accept), details typed in waitlist or demo forms</td><td>Understand site use, reply to your request</td></tr>
+          <tr><td>Website visitors</td><td>Analytics cookies and IP address (only if you accept), details typed in waitlist or demo forms (name, email, mobile number, company, industry, subject and message)</td><td>Understand site use, reply to your request</td></tr>
         </tbody>
       </LegalTable>
       <p>We use aggregated usage information, which does not identify any person or reveal your content, to run and improve our website, app and services. We send you messages about your account and the service, including important product updates.</p>
@@ -59,7 +59,7 @@ const PrivacyPage = () => (
 
     <LegalSection n={5} title="Processing of personal data related to your business relationship with us">
       <p><strong>Support requests:</strong> reporter email, IP address and browser type, handled for your organisation’s support channel (processor).</p>
-      <p><strong>Website forms:</strong> details you type in waitlist or demo forms (name, email, company) are used to reply to your request. Demo bookings go through Calendly; Cloudflare Turnstile protects forms from bots.</p>
+      <p><strong>Website forms:</strong> details you type in waitlist or demo forms (name, email, mobile number, company, industry, subject and message) are used to reply to your request. Demo bookings go through Calendly; Cloudflare Turnstile protects forms from bots.</p>
     </LegalSection>
 
     <LegalSection n={6} title="Cookies">
