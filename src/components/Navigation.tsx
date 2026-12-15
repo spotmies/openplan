@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLocation } from "@/lib/router";
@@ -183,7 +185,7 @@ const Navigation = () => {
             <Link href="/#pricing" onClick={scrollToPricing} className={linkClass(isActive("/pricing"))} aria-current={isActive("/pricing") ? "page" : undefined}>
               Pricing
             </Link>
-            <Link href="/blogs" className={linkClass(isActive("/blogs"))} aria-current={isActive("/blogs") ? "page" : undefined}>
+            <Link href="/blog" className={linkClass(isActive("/blog"))} aria-current={isActive("/blog") ? "page" : undefined}>
               Blog
             </Link>
             {/* Industries dropdown: opens on hover and on keyboard focus */}
@@ -350,13 +352,13 @@ const Navigation = () => {
                   </div>
 
                   <Link
-                    href="/blogs"
-                    aria-current={isActive("/blogs") ? "page" : undefined}
-                    className={`flex items-center justify-between border-b border-white/10 py-3 text-[16px] transition-colors ${isActive("/blogs") ? "text-white" : "text-gray-300 hover:text-white"}`}
+                    href="/blog"
+                    aria-current={isActive("/blog") ? "page" : undefined}
+                    className={`flex items-center justify-between border-b border-white/10 py-3 text-[16px] transition-colors ${isActive("/blog") ? "text-white" : "text-gray-300 hover:text-white"}`}
                     onClick={closeMobileMenu}
                   >
                     Blog
-                    {isActive("/blogs") ? <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" /> : null}
+                    {isActive("/blog") ? <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" /> : null}
                   </Link>
 
                   <div className="flex flex-col gap-3 mt-6">
