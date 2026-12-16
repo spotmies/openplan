@@ -54,7 +54,7 @@ const About = () => {
               >
                 Spotmies
               </a> */}
-              Velmond Labs Private Limited, a technology company that designs and ships AI-driven
+              OpenPlan AI Private Limited, a technology company that designs and ships AI-driven
               applications, platforms, and products for startups and
               enterprises.
             </p>
@@ -123,10 +123,10 @@ const About = () => {
               >
                 Spotmies
               </a> *\/}
-              Velmond Labs Private Limited, after years of wrestling with fragmented tools and spreadsheets
+              OpenPlan AI Private Limited, after years of wrestling with fragmented tools and spreadsheets
               across the hardware projects they built and shipped. They
               believed hardware deserved software as polished as the products
-              it creates, so they brought {/* Spotmies' *\/}Velmond Labs Private Limited's product, engineering, and
+              it creates, so they brought {/* Spotmies' *\/}OpenPlan AI Private Limited's product, engineering, and
               client delivery experience to bear and built OpenPlan to bring
               everything together.
             </p>
@@ -165,7 +165,7 @@ const About = () => {
                   initials: "SJ",
                   photo: "/team/sekhar.jpg",
                   // bio: "Raja Sekhar is a technology entrepreneur with 5+ years of experience building AI-driven applications, scalable platforms, and IoT solutions. He founded OpenPlan after years of shipping hardware for clients at Spotmies, where fragmented tools and spreadsheets kept slowing teams down. As CEO, he leads OpenPlan's product vision and engineering, focused on giving hardware teams one unified platform for planning, BOM, sourcing, builds, and quality.",
-                  bio: "Raja Sekhar is a technology entrepreneur with 5+ years of experience building AI-driven applications, scalable platforms, and IoT solutions. He founded OpenPlan after years of shipping hardware for clients at Velmond Labs Private Limited, where fragmented tools and spreadsheets kept slowing teams down. As CEO, he leads OpenPlan's product vision and engineering, focused on giving hardware teams one unified platform for planning, BOM, sourcing, builds, and quality.",
+                  bio: "Raja Sekhar is a technology entrepreneur with 5+ years of experience building AI-driven applications, scalable platforms, and IoT solutions. He founded OpenPlan after years of shipping hardware for clients, where fragmented tools and spreadsheets kept slowing teams down. As CEO, he leads OpenPlan's product vision and engineering, focused on giving hardware teams one unified platform for planning, BOM, sourcing, builds, and quality.",
                 },
                 {
                   name: "Satish",
@@ -173,7 +173,7 @@ const About = () => {
                   initials: "S",
                   photo: "/team/satish.jpg",
                   // bio: "Satish is a technology entrepreneur with over 6 years of experience building and leading AI-powered platforms for interviews and career growth. He currently serves as CEO and Co-Founder at Spotmies, driving product, sales, and business processes. His background spans full-stack development, AWS, blockchain architecture, and qualitative research through video podcasting focused on scale-up and startup stories.",
-                  bio: "Satish is a technology entrepreneur with over 6 years of experience building and leading AI-powered platforms for interviews and career growth. He currently serves as CEO and Co-Founder at Velmond Labs Private Limited, driving product, sales, and business processes. His background spans full-stack development, AWS, blockchain architecture, and qualitative research through video podcasting focused on scale-up and startup stories.",
+                  bio: "Satish is a technology entrepreneur with over 6 years of experience building and leading AI-powered platforms for interviews and career growth. He currently serves as CEO and Co-Founder at OpenPlan AI Private Limited, driving product, sales, and business processes. His background spans full-stack development, AWS, blockchain architecture, and qualitative research through video podcasting focused on scale-up and startup stories.",
                 },
               ].map((m) => (
                 <Card

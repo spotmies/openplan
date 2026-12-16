@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import type { ComponentType } from "react";
 import type { ScreenProps } from "@/components/workflow/screen-kit";
 import "./workflow-tour.css";
@@ -252,13 +253,13 @@ export default function WorkflowShowcase({ stages, onCta, live = true }: { stage
                         {s.screen ? (
                           live && (on || i === leaving) && <s.screen active={on && tip >= 0} step={null} />
                         ) : (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <Image
                           src={s.image}
                           alt={on ? s.title : ""}
+                          fill
+                          sizes="(min-width: 1024px) 60vw, 100vw"
                           loading={i === 0 ? "eager" : "lazy"}
-                          decoding="async"
-                          className="block h-full w-full object-cover object-left-top"
+                          className="object-cover object-left-top"
                         />
                         )}
                       </div>

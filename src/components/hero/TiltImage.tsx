@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import {
   motion,
   useReducedMotion,
@@ -57,7 +58,14 @@ export default function TiltImage({ src, alt }: { src: string; alt: string }) {
         }
       >
         <div className="overflow-hidden rounded-xl border border-white/10 sm:rounded-2xl">
-          <img src={src} alt={alt} width={1920} height={1080} decoding="async" className="block h-auto w-full" />
+          <Image
+            src={src}
+            alt={alt}
+            width={1920}
+            height={1080}
+            sizes="(min-width: 1536px) 1440px, (min-width: 1024px) 92vw, 100vw"
+            className="block h-auto w-full"
+          />
         </div>
       </motion.div>
     </div>

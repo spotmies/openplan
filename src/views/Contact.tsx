@@ -110,7 +110,7 @@ const Contact = () => {
               <div className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 sm:h-5 sm:w-5 mt-1 text-muted-foreground flex-shrink-0" />
                 <div>
-                  <p className="text-sm sm:text-base font-medium">Registered Office : {/* Spotmies LLP */}Velmond Labs Private Limited</p>
+                  <p className="text-sm sm:text-base font-medium">Registered Office : {/* Spotmies LLP */}OpenPlan AI Private Limited</p>
                   <p className="text-xs sm:text-sm text-muted-foreground">
                     No.74, MASS Complex, 15th Cross Road,
                     <br />

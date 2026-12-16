@@ -10,7 +10,7 @@ const TermsPage = () => (
     title="Terms of Use"
     intro={[
       <>OpenPlan AI · Effective 25 November 2026 · Version 1.0 (initial)</>,
-      <>These Terms are an agreement between you and <strong>Velmond Labs Private Limited</strong>, registered at No.74, MASS Complex, 15th Cross Road, 3rd Floor J.P Nagar 3rd Phase, Sarakki Industrial Layout, Bangalore, Karnataka, India - 560078 (“<strong>OpenPlan</strong>”, “we”, “us”). They apply to OpenPlan AI, our web app, admin tools, APIs and related services (the “<strong>Service</strong>”). By creating an account, accepting an invitation or using the Service, you agree to these Terms and to our <Link href="/privacy">Privacy Notice</Link>.</>,
+      <>These Terms are an agreement between you and <strong>OpenPlan AI Private Limited</strong>, registered at No.74, MASS Complex, 15th Cross Road, 3rd Floor J.P Nagar 3rd Phase, Sarakki Industrial Layout, Bangalore, Karnataka, India - 560078 (“<strong>OpenPlan</strong>”, “we”, “us”). They apply to OpenPlan AI, our web app, admin tools, APIs and related services (the “<strong>Service</strong>”). By creating an account, accepting an invitation or using the Service, you agree to these Terms and to our <Link href="/privacy">Privacy Notice</Link>.</>,
     ]}
   >
     <LegalPartNav links={[{ href: "#part-a", label: "A. General Terms of Use" }, { href: "#part-b", label: "B. Workspace and Subscription Terms" }, { href: "#part-c", label: "C. AI Terms of Use" }]} />
@@ -190,7 +190,7 @@ const TermsPage = () => (
     <LegalPart title="Contact" />
 
     <LegalCallout>
-      <p><strong>Velmond Labs Private Limited</strong><br />No.74, MASS Complex, 15th Cross Road, 3rd Floor J.P Nagar 3rd Phase, Sarakki Industrial Layout, Bangalore, Karnataka, India - 560078<br />Support: <a href="mailto:support@openplanai.com">support@openplanai.com</a><br />Legal and privacy: info@openplanai.com</p>
+      <p><strong>OpenPlan AI Private Limited</strong><br />No.74, MASS Complex, 15th Cross Road, 3rd Floor J.P Nagar 3rd Phase, Sarakki Industrial Layout, Bangalore, Karnataka, India - 560078<br />Support: <a href="mailto:support@openplanai.com">support@openplanai.com</a><br />Legal and privacy: info@openplanai.com</p>
     </LegalCallout>
   </LegalPage>
 );

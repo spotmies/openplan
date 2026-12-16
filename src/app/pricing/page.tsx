@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
+import JsonLd from "@/components/JsonLd";
+import { softwareApplicationLd } from "@/lib/seo/site";
 import PricingPageView from "@/views/PricingPage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pricing | OpenPlan",
-  description:
-    "OpenPlan is priced per active project per month, with AI, storage and users included. Compare Free, Starter, Pro and Enterprise.",
-  alternates: { canonical: "/pricing" },
-};
+  description: "OpenPlan is priced per active project per month, with AI, storage and users included. Compare Free, Starter, Pro and Enterprise.",
+  path: "/pricing",
+});
 
 export default function Page() {
-  return <PricingPageView />;
+  return (
+    <>
+      <JsonLd data={softwareApplicationLd()} />
+      <PricingPageView />
+    </>
+  );
 }
