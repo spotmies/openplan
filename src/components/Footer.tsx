@@ -17,7 +17,7 @@ const COLUMNS: FooterColumn[] = [
     title: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "Blog", href: "/blogs" },
+      { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
       { label: "LinkedIn", href: "https://www.linkedin.com/company/openplanai" },
       { label: "X", href: "https://x.com/openplanai" },

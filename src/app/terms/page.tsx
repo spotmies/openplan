@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import TermsPageView from "@/views/TermsPage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Use | OpenPlan",
-};
+  description: "The terms that govern use of the OpenPlan website and platform.",
+  path: "/terms",
+});
 
 export default function Page() {
   return <TermsPageView />;

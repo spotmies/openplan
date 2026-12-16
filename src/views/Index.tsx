@@ -10,6 +10,7 @@ import BlueprintField from "@/components/hero/BlueprintField";
 import { HERO_DESIGN } from "@/components/hero/heroDesign";
 import PanelReveal, { PanelClip } from "@/components/motion/PanelReveal";
 import TrustedBy from "@/components/TrustedBy";
+import type { HomeBlogPost } from "@/components/BlogSection";
 
 // Lazy load below-the-fold components for faster initial load
 const DemoVideo = lazy(() => import("@/components/DemoVideo"));
@@ -24,7 +25,7 @@ const GetStarted = lazy(() => import("@/components/GetStarted"));
 const PreFooterCTA = lazy(() => import("@/components/PreFooterCTA"));
 const Footer = lazy(() => import("@/components/Footer"));
 
-const Index = () => {
+const Index = ({ posts = [] }: { posts?: HomeBlogPost[] }) => {
   const { hash } = useLocation();
 
   useEffect(() => {
@@ -112,7 +113,7 @@ const Index = () => {
           <Industries />
           <Pricing />
           <FAQ />
-          <BlogSection />
+          <BlogSection posts={posts} />
         </PanelClip>
         <PreFooterCTA />
         <Footer />
