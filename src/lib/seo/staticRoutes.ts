@@ -1,4 +1,4 @@
-/** Public marketing pages, for the sitemap. Test pages and the waitlist form are left out on purpose. */
+/** Public marketing pages, for the sitemap. Test pages are left out on purpose; the waitlist is the main call to action, so it is listed. */
 export const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }> = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/pricing", priority: 0.9, changeFrequency: "monthly" },
@@ -13,6 +13,7 @@ export const STATIC_ROUTES: Array<{ path: string; priority: number; changeFreque
   { path: "/docs", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
+  { path: "/waitlist", priority: 0.6, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
 ];
