@@ -1,5 +1,5 @@
 /** The site's public origin, used for canonical URLs, JSON-LD, RSS and the sitemap. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://openplan.ai").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.openplanai.com").replace(/\/$/, "");
 
 /** The backend's public API base, e.g. https://api.example.com/api/v1. Server-side only. */
 export const BLOG_API_URL = (process.env.BLOG_API_URL || "").replace(/\/$/, "");

@@ -3,6 +3,7 @@
 // Insights as a ruled sheet of three articles inside the page's railed frame, in the same
 // vocabulary as Pricing: mono labels, hairlines, square corners and the house blue as accent.
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import BlurReveal, { BlurWords } from "@/components/motion/BlurReveal";
 
@@ -16,6 +17,8 @@ export interface HomeBlogPost {
   readingMinutes: number;
   image: string | null;
   imageAlt: string;
+  /** Whether Next may optimise the cover (same host as the API, not a local address). */
+  imageOptimizable: boolean;
 }
 
 /** A hairline "+" mark sitting on a ruled corner. */
@@ -88,12 +91,13 @@ const BlogSection = ({ posts }: { posts: HomeBlogPost[] }) => {
                   <div className="px-[clamp(20px,2.4vw,36px)] pt-[clamp(24px,2.6vw,36px)]">
                     <div className="relative aspect-[16/9] overflow-hidden border border-black/[0.08] bg-neutral-100">
                       {post.image && (
-                      // eslint-disable-next-line @next/next/no-img-element -- remote cover, lazy, fixed aspect box
-                      <img
+                      <Image
                         src={post.image}
                         alt={post.imageAlt}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        unoptimized={!post.imageOptimizable}
+                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                       />
                       )}
                     </div>

@@ -87,6 +87,13 @@ const PreFooterCTA = () => {
               >
                 Get a demo
               </Button>
+              <Button
+                size="lg"
+                className="w-full h-12 px-7 rounded-[10px] text-[15px] font-medium bg-[#ffffff] text-[#0f1626] hover:bg-[#eef3fb]"
+                onClick={() => navigate("/waitlist")}
+              >
+                Join waitlist
+              </Button>
             </div>
           </div>
         </div>
@@ -152,6 +159,13 @@ const PreFooterCTA = () => {
                       onClick={() => navigate("/contact")}
                     >
                       Get a demo
+                    </Button>
+                    <Button
+                      size="lg"
+                      className="h-12 px-7 rounded-[10px] text-[15px] font-medium bg-[#ffffff] text-[#0f1626] hover:bg-[#eef3fb]"
+                      onClick={() => navigate("/waitlist")}
+                    >
+                      Join waitlist
                     </Button>
                   </div>
                   <p className="text-[32px] leading-[1.02] tracking-[-0.03em] font-medium text-[rgb(216,233,255)]">

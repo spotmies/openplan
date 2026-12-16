@@ -3,6 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import type { HomeBlogPost } from "@/components/BlogSection";
 import IndexView from "@/views/Index";
 import { listPosts } from "@/lib/blog/api";
+import { isOptimizableImage } from "@/lib/blog/config";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { SITE_META_DESCRIPTION, softwareApplicationLd } from "@/lib/seo/site";
 
@@ -26,6 +27,8 @@ export default async function Page() {
     readingMinutes: p.readingMinutes,
     image: p.cover?.url ?? null,
     imageAlt: p.coverAlt || p.cover?.alt || "",
+    // Decided here: the API host is a server-only setting, so the browser can't tell on its own.
+    imageOptimizable: p.cover ? isOptimizableImage(p.cover.url) : false,
   }));
   return (
     <>

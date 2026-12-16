@@ -28,7 +28,7 @@ export function GET(request: Request) {
         <div style={{ display: "flex", fontSize: 26, letterSpacing: 4, textTransform: "uppercase", color: "#7C9BFF" }}>{kicker}</div>
         <div style={{ display: "flex", fontSize: title.length > 70 ? 56 : 68, fontWeight: 600, lineHeight: 1.08, letterSpacing: -2 }}>{title}</div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "rgba(255,255,255,0.55)" }}>
-          <span>openplan.ai</span>
+          <span>openplanai.com</span>
           <span>The AI ops platform for hardware teams</span>
         </div>
       </div>
