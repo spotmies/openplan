@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import BlueAsciiField from "@/components/hero/BlueAsciiField";
 import BlueprintField from "@/components/hero/BlueprintField";
 import { HERO_DESIGN } from "@/components/hero/heroDesign";
@@ -132,25 +132,24 @@ const AsciiHero = ({ background = true }: { background?: boolean }) => {
               />
             </span>
           </Link>
-          <a
-            href="#workflow-section"
-            onClick={scrollToLearnMore}
+          <Link
+            href="/waitlist"
             className={`group inline-flex h-11 items-stretch border ${BP ? "border-white/20 bg-white/[0.03] backdrop-blur-sm" : "border-white/70 bg-black/40"} font-mono text-[11.5px] font-medium uppercase tracking-[0.08em] sm:h-12 sm:text-[13px] text-white transition-colors duration-300 ease-out hover:border-white hover:bg-white/10`}
           >
-            <span className="flex flex-1 items-center justify-center whitespace-nowrap px-3 sm:flex-none sm:px-[22px]">Learn more</span>
+            <span className="flex flex-1 items-center justify-center whitespace-nowrap px-3 sm:flex-none sm:px-[22px]">Join waitlist</span>
             <span className={`flex w-9 items-center justify-center border-l max-[359px]:hidden sm:w-12 ${BP ? "border-white/15" : "border-white/40"}`}>
-              <ArrowDown
-                className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-y-0.5"
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
                 strokeWidth={1.75}
                 aria-hidden
               />
             </span>
-          </a>
+          </Link>
         </motion.div>
 
-        {/* Backed by */}
+        {/* Supported by */}
         <motion.div {...reveal(0.34)} className="mt-7 flex flex-col items-center sm:mt-6">
-          <p className="font-mono text-[10.5px] tracking-[0.04em] text-white/65 sm:text-[13px] sm:text-white/75">Backed by</p>
+          <p className="font-mono text-[10.5px] tracking-[0.04em] text-white/65 sm:text-[13px] sm:text-white/75">Supported by</p>
           <ul className="group/backers mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-4 sm:gap-x-12 sm:gap-y-5">
             {backers.map(({ name, Logo, logo, suffix, lift }) => (
               <li

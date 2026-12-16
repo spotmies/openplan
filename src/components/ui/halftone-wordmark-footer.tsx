@@ -46,6 +46,8 @@ export interface HalftoneWordmarkFooterProps {
   meta?: string
   /** Link columns along the top. */
   columns?: FooterColumn[]
+  /** Optional call-to-action button under the brand line, e.g. { label: "Join waitlist", href: "/waitlist" }. */
+  action?: { label: string; href: string }
   /** Show the back-to-top link. It scrolls the window to 0. Defaults to true. */
   backToTop?: boolean
   /** Starting colours. Defaults to "night". */
@@ -155,6 +157,15 @@ const HWF_CSS = `
 }
 .hwf-brand strong { display: block; font-weight: 500; }
 .hwf-brand span { opacity: .45; }
+.hwf-brand .hwf-cta {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 9px 14px;
+  border: 1px solid color-mix(in srgb, var(--hwf-ink) 55%, transparent); color: inherit; text-decoration: none;
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+}
+.hwf-brand .hwf-cta span { opacity: .7; transition: transform .25s ease; }
+.hwf-brand .hwf-cta:hover { background: var(--hwf-ink); border-color: var(--hwf-ink); color: var(--hwf-bg); }
+.hwf-brand .hwf-cta:hover span { transform: translateX(2px); opacity: 1; }
+.hwf-brand .hwf-cta:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
 .hwf-col h3 { margin: 0; font: inherit; opacity: .4; font-weight: 500; }
 .hwf-col ul { list-style: none; margin: 0; padding: 0; }
 .hwf-col a, .hwf-up {
@@ -186,6 +197,7 @@ export default function HalftoneWordmarkFooter({
   label = "Halden Studio",
   meta = "©2026 · Oslo / Lisbon",
   columns = DEFAULT_COLUMNS,
+  action,
   backToTop = true,
   preset = "night",
   palette,
@@ -474,6 +486,12 @@ export default function HalftoneWordmarkFooter({
         <div className="hwf-brand">
           <strong>{label}</strong>
           <span>{meta}</span>
+          {action && (
+            <a className="hwf-cta" href={action.href}>
+              {action.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
         </div>
         {columns.map((col) => (
           <nav className="hwf-col" key={col.title} aria-label={col.title}>
