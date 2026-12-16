@@ -38,7 +38,7 @@ const Footer = () => (
   <HalftoneWordmarkFooter
     wordmark="openplan"
     label="OpenPlan AI"
-    meta={`©${new Date().getFullYear()} · Velmond Labs Private Limited`}
+    meta={`©${new Date().getFullYear()} · OpenPlan AI Private Limited`}
     columns={COLUMNS}
     action={{ label: "Join waitlist", href: "/waitlist" }}
     height="clamp(440px, 34vw + 300px, 560px)"
