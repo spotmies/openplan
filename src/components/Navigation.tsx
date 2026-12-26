@@ -16,6 +16,14 @@ import {
 
 const whiteLogo = "/logo.svg";
 
+const product = [
+  { label: "BOM management", href: "/features/bom-management" },
+  { label: "Engineering changes", href: "/features/engineering-changes" },
+  { label: "Requirements traceability", href: "/features/requirements-traceability" },
+  { label: "Compare with spreadsheets and PLM", href: "/compare/spreadsheets-and-plm" },
+  { label: "Who it's for", href: "/who-its-for" },
+];
+
 const industries = [
   { label: "Medtech", href: "/industries/medtech" },
   { label: "Drones", href: "/industries/drone" },
@@ -27,11 +35,105 @@ const industries = [
 /** The dark theme is built (see "Themes" in globals.css); flip this to offer the switch again. */
 const SHOW_THEME_SWITCH = false;
 
+type MenuItem = { label: string; href: string };
+
+/** Desktop menu group: opens on hover and on keyboard focus. */
+function MenuDropdown({ label, items, isActive, linkClass }: { label: string; items: MenuItem[]; isActive: (href: string) => boolean; linkClass: () => string }) {
+  return (
+    <div className="group/menu relative">
+      <button
+        type="button"
+        aria-haspopup="true"
+        className={`${linkClass()} inline-flex items-center gap-1.5`}
+      >
+        {label}
+        <ChevronDown
+          className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover/menu:rotate-180 group-focus-within/menu:rotate-180"
+          strokeWidth={2}
+          aria-hidden
+        />
+      </button>
+      <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-1 pt-4 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-out group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100">
+        <ul className="min-w-[220px] whitespace-nowrap border border-white/10 bg-black/90 p-1.5 backdrop-blur-xl">
+          {items.map((item) => {
+            const on = isActive(item.href);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={on ? "page" : undefined}
+                  className={`relative flex items-center justify-between gap-6 px-3.5 py-2.5 text-[14px] transition-colors duration-200 ease-out ${on ? "bg-white/[0.08] text-white" : "text-neutral-300 hover:bg-white/[0.06] hover:text-white"
+                    }`}
+                >
+                  {/* current page: a blue rule on the left edge and a dot on the right */}
+                  <span aria-hidden className={`absolute inset-y-1.5 left-0 w-[2px] bg-brand transition-opacity duration-200 ${on ? "opacity-100" : "opacity-0"}`} />
+                  {item.label}
+                  {on ? <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /> : null}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** Mobile menu group; starts open when the current page is in it. */
+function MobileGroup({ label, items, isActive, onPick }: { label: string; items: MenuItem[]; isActive: (href: string) => boolean; onPick: () => void }) {
+  const current = items.some((it) => isActive(it.href));
+  const [open, setOpen] = useState(current);
+  const id = `mobile-${label.toLowerCase()}`;
+  return (
+    <div className="border-b border-white/10">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className={`flex w-full items-center justify-between py-3 text-left text-[16px] transition-colors focus:outline-none focus-visible:text-white ${current ? "text-white" : "text-gray-300 hover:text-white"
+          }`}
+      >
+        <span className="flex items-center gap-2.5">
+          {label}
+          {current ? <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" /> : null}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${open ? "rotate-180" : ""}`}
+          strokeWidth={2}
+          aria-hidden
+        />
+      </button>
+      <div
+        id={id}
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
+      >
+        <ul className="overflow-hidden" inert={!open}>
+          {items.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                onClick={onPick}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={`block border-l py-2.5 pl-4 text-[15px] transition-colors ${isActive(item.href) ? "border-brand text-white" : "border-white/10 text-gray-400 hover:text-white"
+                  }`}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+          <li className="h-3" aria-hidden />
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 const Navigation = () => {
   const location = useLocation();
   const { resolvedTheme, setTheme } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [industriesOpen, setIndustriesOpen] = useState(() => location.pathname.startsWith("/industries"));
   const [isScrolledToLight, setIsScrolledToLight] = useState(false);
   // At the very top of the page the navbar has no surface at all;
   // the frosted pill eases in once the page starts scrolling.
@@ -126,11 +228,6 @@ const Navigation = () => {
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
-  // Open the industries list by default when you're already on an industry page.
-  useEffect(() => {
-    if (isMobileMenuOpen) setIndustriesOpen(location.pathname.startsWith("/industries"));
-  }, [isMobileMenuOpen, location.pathname]);
-
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (location.pathname === "/") {
@@ -138,10 +235,10 @@ const Navigation = () => {
     }
   };
 
-  // Pricing: scroll to the pricing section on the home page; other pages follow the /#pricing link.
+  // Pricing: a real link to /pricing (so crawlers can follow it); on the home page a plain click scrolls to the section.
   const scrollToPricing = (e: React.MouseEvent<HTMLAnchorElement>) => {
     closeMobileMenu();
-    if (location.pathname !== "/") return;
+    if (location.pathname !== "/" || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const el = document.getElementById("pricing");
     if (!el) return;
     e.preventDefault();
@@ -182,49 +279,14 @@ const Navigation = () => {
             <Link href="/" className={linkClass(isActive("/"))} aria-current={isActive("/") ? "page" : undefined}>
               Home
             </Link>
-            <Link href="/#pricing" onClick={scrollToPricing} className={linkClass(isActive("/pricing"))} aria-current={isActive("/pricing") ? "page" : undefined}>
+            <MenuDropdown label="Product" items={product} isActive={isActive} linkClass={linkClass} />
+            <Link href="/pricing" onClick={scrollToPricing} className={linkClass(isActive("/pricing"))} aria-current={isActive("/pricing") ? "page" : undefined}>
               Pricing
             </Link>
             <Link href="/blog" className={linkClass(isActive("/blog"))} aria-current={isActive("/blog") ? "page" : undefined}>
               Blog
             </Link>
-            {/* Industries dropdown: opens on hover and on keyboard focus */}
-            <div className="group/ind relative">
-              <button
-                type="button"
-                aria-haspopup="true"
-                className={`${linkClass(isActive("/industries"))} inline-flex items-center gap-1.5`}
-              >
-                Industries
-                <ChevronDown
-                  className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover/ind:rotate-180 group-focus-within/ind:rotate-180"
-                  strokeWidth={2}
-                  aria-hidden
-                />
-              </button>
-              <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 translate-y-1 pt-4 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-out group-hover/ind:visible group-hover/ind:translate-y-0 group-hover/ind:opacity-100 group-focus-within/ind:visible group-focus-within/ind:translate-y-0 group-focus-within/ind:opacity-100">
-                <ul className="min-w-[220px] border border-white/10 bg-black/90 p-1.5 backdrop-blur-xl">
-                  {industries.map((item) => {
-                    const on = isActive(item.href);
-                    return (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          aria-current={on ? "page" : undefined}
-                          className={`relative flex items-center justify-between gap-6 px-3.5 py-2.5 text-[14px] transition-colors duration-200 ease-out ${on ? "bg-white/[0.08] text-white" : "text-neutral-300 hover:bg-white/[0.06] hover:text-white"
-                            }`}
-                        >
-                          {/* current page: a blue rule on the left edge and a dot on the right */}
-                          <span aria-hidden className={`absolute inset-y-1.5 left-0 w-[2px] bg-brand transition-opacity duration-200 ${on ? "opacity-100" : "opacity-0"}`} />
-                          {item.label}
-                          {on ? <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /> : null}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </div>
+            <MenuDropdown label="Industries" items={industries} isActive={isActive} linkClass={linkClass} />
           </div>
 
           <div className="flex items-center gap-1.5 min-[360px]:gap-2 lg:gap-3">
@@ -307,49 +369,17 @@ const Navigation = () => {
                     {isActive("/") ? <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" /> : null}
                   </Link>
 
-                  {/* Industries collapse into one dropdown */}
-                  <div className="border-b border-white/10">
-                    <button
-                      type="button"
-                      aria-expanded={industriesOpen}
-                      aria-controls="mobile-industries"
-                      onClick={() => setIndustriesOpen((o) => !o)}
-                      className={`flex w-full items-center justify-between py-3 text-left text-[16px] transition-colors focus:outline-none focus-visible:text-white ${isActive("/industries") ? "text-white" : "text-gray-300 hover:text-white"
-                        }`}
-                    >
-                      <span className="flex items-center gap-2.5">
-                        Industries
-                        {isActive("/industries") ? <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" /> : null}
-                      </span>
-                      <ChevronDown
-                        className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${industriesOpen ? "rotate-180" : ""}`}
-                        strokeWidth={2}
-                        aria-hidden
-                      />
-                    </button>
-                    <div
-                      id="mobile-industries"
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${industriesOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                        }`}
-                    >
-                      <ul className="overflow-hidden" inert={!industriesOpen}>
-                        {industries.map((item) => (
-                          <li key={item.href}>
-                            <Link
-                              href={item.href}
-                              onClick={closeMobileMenu}
-                              aria-current={isActive(item.href) ? "page" : undefined}
-                              className={`block border-l py-2.5 pl-4 text-[15px] transition-colors ${isActive(item.href) ? "border-brand text-white" : "border-white/10 text-gray-400 hover:text-white"
-                                }`}
-                            >
-                              {item.label}
-                            </Link>
-                          </li>
-                        ))}
-                        <li className="h-3" aria-hidden />
-                      </ul>
-                    </div>
-                  </div>
+                  <MobileGroup label="Product" items={product} isActive={isActive} onPick={closeMobileMenu} />
+                  <Link
+                    href="/pricing"
+                    aria-current={isActive("/pricing") ? "page" : undefined}
+                    className={`flex items-center justify-between border-b border-white/10 py-3 text-[16px] transition-colors ${isActive("/pricing") ? "text-white" : "text-gray-300 hover:text-white"}`}
+                    onClick={closeMobileMenu}
+                  >
+                    Pricing
+                    {isActive("/pricing") ? <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" /> : null}
+                  </Link>
+                  <MobileGroup label="Industries" items={industries} isActive={isActive} onPick={closeMobileMenu} />
 
                   <Link
                     href="/blog"

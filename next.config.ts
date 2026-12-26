@@ -14,8 +14,12 @@ const nextConfig: NextConfig = {
     remotePatterns: blogApiHost ? [new URL(`${blogApiHost.origin}/**`)] : [],
   },
   async redirects() {
-    // The old blog lived at /blogs.
-    return [{ source: "/blogs", destination: "/blog", permanent: true }];
+    return [
+      // The old blog lived at /blogs.
+      { source: "/blogs", destination: "/blog", permanent: true },
+      // Temporary on purpose: /customers comes back once there is a customer story to publish.
+      { source: "/customers", destination: "/who-its-for", permanent: false },
+    ];
   },
 };
 

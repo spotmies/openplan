@@ -20,14 +20,15 @@ export const ORGANIZATION = {
   },
 };
 
-export const SITE_NAME = "OpenPlan";
+/** The name for search engines, titles and social cards. The logo and running copy may say OpenPlan. */
+export const SITE_NAME = "OpenPlan AI";
 
 export const SITE_DESCRIPTION =
-  "OpenPlan is the AI operations platform for hardware teams: BOMs, engineering changes, requirements, projects and suppliers in one place, alongside your PLM. Built for medtech, drones, automotive, consumer electronics and industrial equipment.";
+  "OpenPlan AI is the operations platform for hardware teams: BOMs, engineering changes, requirements, projects and suppliers in one place, alongside your PLM. Built for medtech, drones, automotive, consumer electronics and industrial equipment.";
 
 /** Under 160 characters, for meta descriptions. */
 export const SITE_META_DESCRIPTION =
-  "OpenPlan is the AI operations platform for hardware teams: BOMs, engineering changes, requirements and suppliers in one place, alongside your PLM.";
+  "OpenPlan AI is the operations platform for hardware teams: BOMs, engineering changes, requirements and suppliers in one place, alongside your PLM.";
 
 export function organizationLd() {
   return {
@@ -53,6 +54,7 @@ export function websiteLd() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
+    alternateName: ORGANIZATION.alternateName,
     url: SITE_URL,
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
@@ -61,7 +63,9 @@ export function websiteLd() {
 export function softwareApplicationLd() {
   return {
     "@type": "SoftwareApplication",
-    name: "OpenPlan",
+    "@id": `${SITE_URL}/#software`,
+    name: SITE_NAME,
+    alternateName: ORGANIZATION.alternateName,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url: SITE_URL,

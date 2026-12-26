@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, Suspense, lazy } from "react";
+import { useEffect } from "react";
 import { useLocation } from "@/lib/router";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
@@ -10,22 +10,32 @@ import BlueprintField from "@/components/hero/BlueprintField";
 import { HERO_DESIGN } from "@/components/hero/heroDesign";
 import PanelReveal, { PanelClip } from "@/components/motion/PanelReveal";
 import TrustedBy from "@/components/TrustedBy";
+import { lazySection } from "@/components/LazySection";
 import type { HomeBlogPost } from "@/components/BlogSection";
 
-// Lazy load below-the-fold components for faster initial load
-const DemoVideo = lazy(() => import("@/components/DemoVideo"));
-const ScrollLifecycleSection = lazy(() => import("@/components/ScrollLifecycleSection"));
-const OpenPlanSlides = lazy(() => import("@/components/slides/OpenPlanSlides"));
-const Features = lazy(() => import("@/components/Features"));
-const Industries = lazy(() => import("@/components/Industries"));
-const Pricing = lazy(() => import("@/components/Pricing"));
-const FAQ = lazy(() => import("@/components/FAQ"));
-const BlogSection = lazy(() => import("@/components/BlogSection"));
-const GetStarted = lazy(() => import("@/components/GetStarted"));
-const PreFooterCTA = lazy(() => import("@/components/PreFooterCTA"));
-const Footer = lazy(() => import("@/components/Footer"));
+// Styles of the sections below, up front: loaded with a section's code, they would arrive after its server HTML
+// and change its height while the reader scrolls.
+import "@/components/slides/slides.css";
+import "@/components/iso/iso.css";
+import "@/components/figures/bench/bench.css";
+import "@/components/workflow-tour.css";
 
-const Index = ({ posts = [] }: { posts?: HomeBlogPost[] }) => {
+// Below the fold: in the server HTML, hydrated as the reader gets near (see LazySection)
+const DemoVideo = lazySection("DemoVideo", () => import("@/components/DemoVideo"));
+const ScrollLifecycleSection = lazySection("ScrollLifecycleSection", () => import("@/components/ScrollLifecycleSection"));
+const OpenPlanSlides = lazySection("OpenPlanSlides", () => import("@/components/slides/OpenPlanSlides"));
+const Features = lazySection("Features", () => import("@/components/Features"));
+const Industries = lazySection("Industries", () => import("@/components/Industries"));
+const Pricing = lazySection("Pricing", () => import("@/components/Pricing"));
+const FAQ = lazySection("FAQ", () => import("@/components/FAQ"));
+const BlogSection = lazySection("BlogSection", () => import("@/components/BlogSection"));
+const GetStarted = lazySection("GetStarted", () => import("@/components/GetStarted"));
+const PreFooterCTA = lazySection("PreFooterCTA", () => import("@/components/PreFooterCTA"));
+const Footer = lazySection("Footer", () => import("@/components/Footer"));
+
+const NO_POSTS: HomeBlogPost[] = [];
+
+const Index = ({ posts = NO_POSTS }: { posts?: HomeBlogPost[] }) => {
   const { hash } = useLocation();
 
   useEffect(() => {
@@ -99,25 +109,21 @@ const Index = ({ posts = [] }: { posts?: HomeBlogPost[] }) => {
         hero={<Hero background={false} />}
         clip={false}
       >
-        <Suspense fallback={<div className="h-screen bg-[#0A0A0B]" />}>
-          <TrustedBy />
-          <GetStarted />
-        </Suspense>
+        <TrustedBy />
+        <GetStarted />
       </PanelReveal>
-      <Suspense fallback={null}>
-        <DemoVideo />
-        <ScrollLifecycleSection />
-        <OpenPlanSlides />
-        <PanelClip className="bg-white">
-          <Features />
-          <Industries />
-          <Pricing />
-          <FAQ />
-          <BlogSection posts={posts} />
-        </PanelClip>
-        <PreFooterCTA />
-        <Footer />
-      </Suspense>
+      <DemoVideo />
+      <ScrollLifecycleSection />
+      <OpenPlanSlides />
+      <PanelClip className="bg-white">
+        <Features />
+        <Industries />
+        <Pricing />
+        <FAQ />
+        <BlogSection posts={posts} />
+      </PanelClip>
+      <PreFooterCTA />
+      <Footer />
     </div>
   );
 };

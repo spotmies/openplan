@@ -89,9 +89,9 @@ const VX = 190; // spine
 const V_HUB = 290;
 const V_AI = 518;
 const V_TOOLS = [
-  { x: 52, label: "SolidWorks", Icon: Box, brand: "#ff6b6b" },
-  { x: 140, label: "Onshape", Icon: Cloud, brand: "#5cc8ff" },
-  { x: 228, label: "Jira", Icon: ListChecks, brand: "#7c9bff" },
+  { x: 52, label: "CAD exports", Icon: Box, brand: "#ff6b6b" },
+  { x: 140, label: "Google Drive", Icon: Cloud, brand: "#5cc8ff" },
+  { x: 228, label: "Word, PDF", Icon: ListChecks, brand: "#7c9bff" },
 ];
 const V_SHEETS = { x: 328, label: "Your sheets", Icon: Sheet, brand: "#4ade80" };
 const V_OUT = [
@@ -100,7 +100,7 @@ const V_OUT = [
   { x: 310, label: "Compliance", Icon: ShieldCheck, brand: "#4ade80" },
 ];
 const V_PATHS = [
-  // into the hub: SolidWorks, Onshape, Jira, sheets
+  // into the hub: CAD exports, Google Drive, documents, sheets
   "M 52 126 V 262 C 52 282 66 292 90 292 H 130",
   "M 140 126 V 136 C 140 160 68 152 68 176 V 252 C 68 268 80 278 96 278 H 130",
   "M 228 126 V 136 C 228 160 312 152 312 176 V 252 C 312 268 300 278 284 278 H 250",
@@ -212,7 +212,7 @@ export default function SystemSlide() {
                 <svg
                   viewBox={`0 0 ${VW} ${VH}`}
                   role="img"
-                  aria-label="How OpenPlan fits, top to bottom. The tools your team uses, such as SolidWorks, Onshape and Jira, and the spreadsheets you keep feed OpenPlan, which holds requirements, the BOM and the program. OpenPlan sends live changes down to the AI Architect, which finds the risk and sends checked fixes back up. OpenPlan then hands clean work to suppliers, manufacturing and compliance."
+                  aria-label="How OpenPlan fits, top to bottom. Exports from your CAD tools, files in Google Drive, Word and PDF documents, and the spreadsheets you keep feed OpenPlan, which holds requirements, the BOM and the program. OpenPlan sends live changes down to the AI Architect, which finds the risk and sends checked fixes back up. OpenPlan then hands clean work to suppliers, manufacturing and compliance."
                   style={{ overflow: "visible", width: "100%", height: "auto" }}
                   fill="none"
                   stroke="var(--iso-ink)"
@@ -257,7 +257,7 @@ export default function SystemSlide() {
                   <g {...partAttrs("tools")}>
                     <rect x={4} y={4} width={268} height={124} className="ops-hit" />
                     <text x={0} y={20} className="ops-head">
-                      TOOLS YOU USE
+                      WHAT YOU BRING
                     </text>
                     {V_TOOLS.map((t) => (
                       <g key={t.label}>
@@ -365,7 +365,7 @@ export default function SystemSlide() {
               <svg
                 viewBox={`0 0 ${W} ${H}`}
                 role="img"
-                aria-label="How OpenPlan fits. The tools your team uses, such as SolidWorks, Onshape and Jira, and the spreadsheets you keep feed OpenPlan, which holds requirements, the BOM and the program, and hands clean work to suppliers, manufacturing and compliance. Under that path the AI Architect takes in live changes, finds the risk, checks each fix and sends checked fixes back into OpenPlan."
+                aria-label="How OpenPlan fits. Exports from your CAD tools, files in Google Drive, Word and PDF documents, and the spreadsheets you keep feed OpenPlan, which holds requirements, the BOM and the program, and hands clean work to suppliers, manufacturing and compliance. Under that path the AI Architect takes in live changes, finds the risk, checks each fix and sends checked fixes back into OpenPlan."
                 style={{ overflow: "visible", width: "100%", height: "auto" }}
                 fill="none"
                 stroke="var(--iso-ink)"
@@ -410,19 +410,19 @@ export default function SystemSlide() {
                 <g {...partAttrs("tools")}>
                   <rect x={40} y={12} width={230} height={258} className="ops-hit" />
                   <text x={210} y={30} textAnchor="middle" className="ops-head">
-                    TOOLS YOU USE
+                    WHAT YOU BRING
                   </text>
                   <Tile sx={210} sy={88} h={10} Icon={Box} brand="#ff6b6b" />
                   <Tile sx={210} sy={160} h={10} Icon={Cloud} brand="#5cc8ff" />
                   <Tile sx={210} sy={232} h={10} Icon={ListChecks} brand="#7c9bff" />
                   <text x={154} y={93} textAnchor="end" className="ops-name">
-                    SolidWorks
+                    CAD exports
                   </text>
                   <text x={154} y={165} textAnchor="end" className="ops-name">
-                    Onshape
+                    Google Drive
                   </text>
                   <text x={154} y={237} textAnchor="end" className="ops-name">
-                    Jira
+                    Word, PDF
                   </text>
                   <text x={154} y={258} textAnchor="end" className="ops-sub">
                     and more
@@ -534,11 +534,11 @@ export default function SystemSlide() {
             {/* text schematic (kept, not shown; phones get the vertical map) */}
             <div className="ops-schem">
               <div className="ops-node">
-                <p className="ops-nodeHead">Tools you use</p>
+                <p className="ops-nodeHead">What you bring</p>
                 <ul>
-                  <li><Box size={14} />SolidWorks</li>
-                  <li><Cloud size={14} />Onshape</li>
-                  <li><ListChecks size={14} />Jira</li>
+                  <li><Box size={14} />CAD exports</li>
+                  <li><Cloud size={14} />Google Drive</li>
+                  <li><ListChecks size={14} />Word, PDF</li>
                   <li><Sheet size={14} />Your sheets</li>
                 </ul>
               </div>
@@ -577,7 +577,7 @@ export default function SystemSlide() {
               </svg>
               OpenPlan
             </h3>
-            <p>One workspace for requirements, the BOM and the program. Wired to the tools your team already runs.</p>
+            <p>One workspace for requirements, the BOM and the program. Works with the files your team already has.</p>
           </div>
           <div>
             <h3>

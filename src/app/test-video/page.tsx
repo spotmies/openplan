@@ -4,7 +4,7 @@ import { TEST_PAGES_ENABLED } from "@/lib/testPages";
 import TestVideoView from "@/views/TestVideo";
 
 export const metadata: Metadata = {
-  title: "Test video | OpenPlan",
+  title: "Test video | OpenPlan AI",
   robots: { index: false, follow: false },
 };
 

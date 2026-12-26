@@ -15,7 +15,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Does OpenPlan replace our PLM or CAD tools?",
-    a: "No. OpenPlan works alongside your PLM. It syncs with SolidWorks, Onshape, Autodesk Fusion 360 and PTC Creo, so design data stays current without manual uploads or version mismatches.",
+    a: "No. OpenPlan works alongside your PLM. Bring in BOMs, requirements and change lists as Excel, CSV, Word or PDF files, and link a Google Sheet to push and pull BOM changes. Direct connections to CAD tools such as SolidWorks and Fusion 360 are planned, but not available yet.",
   },
   {
     q: "How long does it take to get started?",

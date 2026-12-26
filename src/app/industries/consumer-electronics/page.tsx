@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import ConsumerElectronicsView from "@/views/industries/ConsumerElectronics";
 
 export const metadata: Metadata = pageMetadata({
-  title: "OpenPlan for consumer electronics teams | OpenPlan",
+  title: "BOM software for consumer electronics teams | OpenPlan AI",
   description: "Ship consumer electronics on schedule: BOMs, revisions, engineering changes and contract-manufacturer handoffs in one place.",
   path: "/industries/consumer-electronics",
 });

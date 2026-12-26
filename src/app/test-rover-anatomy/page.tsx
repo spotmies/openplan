@@ -4,7 +4,7 @@ import { TEST_PAGES_ENABLED } from "@/lib/testPages";
 import RoverClient from "./RoverClient";
 
 export const metadata: Metadata = {
-  title: "Rover anatomy | OpenPlan",
+  title: "Rover anatomy | OpenPlan AI",
   robots: { index: false, follow: false },
 };
 

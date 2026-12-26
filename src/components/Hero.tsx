@@ -1,15 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import BlueAsciiField from "@/components/hero/BlueAsciiField";
 import BlueprintField from "@/components/hero/BlueprintField";
 import { HERO_DESIGN } from "@/components/hero/heroDesign";
 import PartsShelfField from "@/components/hero/PartsShelfField";
 import { AwsLogo, GoogleLogo, NvidiaLogo } from "@/components/hero/BackerLogos";
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Blueprint design (see heroDesign.ts): blue primary button, quieter outlines, two-tone headline. */
 const BP = HERO_DESIGN === "blueprint";
@@ -24,7 +22,8 @@ const backers = [
 
 /*
  * Hero: electric-blue ASCII sky over a black horizon, centred copy, two mono
- * buttons and a "Backed by" row. Text eases in with a short blur-to-sharp reveal.
+ * buttons and a "Backed by" row. The headline and subtitle are painted straight away (they are the page's
+ * largest paint); the rest eases in with CSS (.hero-rise), so nothing waits for JavaScript.
  */
 /** "shelf" design: the original centred hero copy over the ShelfGlow background (HeroShelf.tsx holds the
  *  Theseus-style split layout, kept unused). */
@@ -34,15 +33,6 @@ const Hero = ({ background = true }: { background?: boolean }) => <AsciiHero bac
 
 const AsciiHero = ({ background = true }: { background?: boolean }) => {
   const reduce = useReducedMotion();
-
-  const reveal = (delay = 0) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 18, filter: "blur(10px)" },
-          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-          transition: { duration: 0.9, ease, delay },
-        };
 
   const scrollToLearnMore = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const el = document.getElementById("workflow-section");
@@ -66,7 +56,7 @@ const AsciiHero = ({ background = true }: { background?: boolean }) => {
         className={`mx-auto flex w-full max-w-[1320px] flex-1 flex-col items-center justify-center px-4 pb-[5svh] pt-[14svh] text-center sm:px-8 sm:pb-[6svh] sm:pt-[16svh] md:pt-[14svh] ${SHELF ? "hero-copy-shadow" : ""}`}
       >
         {/* Announcement pill */}
-        <motion.div {...reveal(0)} className="max-w-full">
+        <div className="hero-rise max-w-full">
           <Link
             href="#workflow-section"
             onClick={scrollToLearnMore}
@@ -82,12 +72,11 @@ const AsciiHero = ({ background = true }: { background?: boolean }) => {
               aria-hidden
             />
           </Link>
-        </motion.div>
+        </div>
 
         {/* Headline */}
-        <motion.h1
+        <h1
           data-shelf-copy
-          {...reveal(0.08)}
           className="mt-5 max-w-[1280px] text-balance text-[1.9rem] font-medium leading-[1.06] sm:leading-[1.04] tracking-[-0.045em] sm:mt-7 sm:text-[3rem] lg:text-[3.2rem] xl:text-[3.45rem]"
         >
           {BP ? (
@@ -97,12 +86,11 @@ const AsciiHero = ({ background = true }: { background?: boolean }) => {
           ) : (
             "Built for hardware teams that ship real products."
           )}
-        </motion.h1>
+        </h1>
 
         {/* Subtitle */}
-        <motion.p
+        <p
           data-shelf-copy
-          {...reveal(0.16)}
           className={`mt-4 max-w-[1040px] text-pretty text-[14.5px] leading-[1.55] sm:mt-6 sm:text-[17px] lg:text-[18px] ${BP ? "text-white/60" : "text-white/80 sm:text-white/85"}`}
         >
           The AI planning layer for hardware teams.
@@ -112,12 +100,12 @@ const AsciiHero = ({ background = true }: { background?: boolean }) => {
             OpenPlan connects your parts, BOMs, revisions and engineering changes, and works alongside
             your PLM, so every team sees what a change touches before it ships.
           </span>
-        </motion.p>
+        </p>
 
         {/* Actions */}
-        <motion.div
-          {...reveal(0.24)}
-          className="mt-6 grid w-full max-w-[400px] grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-3"
+        <div
+          style={{ animationDelay: "0.12s" }}
+          className="hero-rise mt-6 grid w-full max-w-[400px] grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-3"
         >
           <Link
             href="/contact"
@@ -145,10 +133,10 @@ const AsciiHero = ({ background = true }: { background?: boolean }) => {
               />
             </span>
           </Link>
-        </motion.div>
+        </div>
 
         {/* Supported by */}
-        <motion.div {...reveal(0.34)} className="mt-7 flex flex-col items-center sm:mt-6">
+        <div style={{ animationDelay: "0.22s" }} className="hero-rise mt-7 flex flex-col items-center sm:mt-6">
           <p className="font-mono text-[10.5px] tracking-[0.04em] text-white/65 sm:text-[13px] sm:text-white/75">Supported by</p>
           <ul className="group/backers mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-4 sm:gap-x-12 sm:gap-y-5">
             {backers.map(({ name, Logo, logo, suffix, lift }) => (
@@ -168,7 +156,7 @@ const AsciiHero = ({ background = true }: { background?: boolean }) => {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { ComponentType } from "react";
 import type { ScreenProps } from "@/components/workflow/screen-kit";
 import "./workflow-tour.css";
@@ -38,6 +39,7 @@ export interface WorkflowStage {
   title: string;
   description: string;
   cta: string;
+  href: string;
   image: string;
   /** live, self-playing product screen; falls back to `image` */
   screen?: ComponentType<ScreenProps>;
@@ -55,7 +57,7 @@ const EASE = "cubic-bezier(0.22,1,0.36,1)";
 
 const SHOW_TIPS = false;
 
-export default function WorkflowShowcase({ stages, onCta, live = true }: { stages: WorkflowStage[]; onCta: () => void; live?: boolean }) {
+export default function WorkflowShowcase({ stages, live = true }: { stages: WorkflowStage[]; live?: boolean }) {
   const [active, setActive] = useState(0);
   // Live screens are heavy: keep only the active one mounted, plus the one fading out.
   const [leaving, setLeaving] = useState<number | null>(null);
@@ -168,10 +170,9 @@ export default function WorkflowShowcase({ stages, onCta, live = true }: { stage
                       {s.title}
                     </h3>
                     <p className="mt-4 max-w-[34ch] text-pretty text-[16px] leading-[1.6] text-neutral-600">{s.description}</p>
-                    <button
-                      type="button"
+                    <Link
+                      href={s.href}
                       tabIndex={on ? 0 : -1}
-                      onClick={onCta}
                       className="group mt-6 inline-flex items-center gap-1.5 text-[14px] text-neutral-600 transition-colors duration-200 ease-out hover:text-brand-ink"
                     >
                       {s.cta}
@@ -179,7 +180,7 @@ export default function WorkflowShowcase({ stages, onCta, live = true }: { stage
                         className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         strokeWidth={1.75}
                       />
-                    </button>
+                    </Link>
                   </div>
                 </li>
               );

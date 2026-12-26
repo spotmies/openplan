@@ -40,7 +40,7 @@ const STEPS: Step[] = [
 const BASE = [34, 22, 44];
 const KEEP = [0.6, 0.4, 0.55];
 const LABELS = ["Specs", "Changes", "Sourcing"];
-const WORDS = ["SolidWorks", "Onshape", "Jira", "Arena"];
+const WORDS = ["Excel", "Google Sheets", "Word", "PDF"];
 
 function Roulette({ words }: { words: string[] }) {
   const reduced = useReducedMotion();
@@ -185,7 +185,7 @@ export default function TourSlide() {
             </p>
             <h2 className="ops-h2">
               <span className="ops-nowrap">
-                <Roulette words={WORDS} />. Any tool.
+                <Roulette words={WORDS} />. Your files.
               </span>
               <span className="ops-dim">One program.</span>
             </h2>

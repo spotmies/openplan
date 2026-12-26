@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import MedTechView from "@/views/industries/MedTech";
 
 export const metadata: Metadata = pageMetadata({
-  title: "OpenPlan for medical device teams | OpenPlan",
+  title: "BOM and design control software for medtech | OpenPlan AI",
   description: "Design-controlled medical device development: requirements traceability, BOMs and engineering change records your QMS can rely on.",
   path: "/industries/medtech",
 });

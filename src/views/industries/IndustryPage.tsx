@@ -21,12 +21,22 @@ export interface IndustryConfig {
   title: [string, string];
   lede: string;
   figure: { key: IndustryKey; title: string };
-  stats: { value: string; label: string }[];
   challenges: { title: [string, string]; lede: string; items: { title: string; description: string; stat: string; statLabel: string }[] };
   capabilities: { title: [string, string]; lede: string; items: { title: string; description: string; figure: HairlineName; caption: string }[] };
   programs: { title: [string, string]; lede: string; items: { title: string; description: string; metrics: { value: string; label: string }[] }[] };
   cta: { title: [string, string]; lede: string };
 }
+
+/**
+ * What the platform does, shown under every hero. Capabilities only: customer counts, results and
+ * certifications belong here only once there is a source we can point to.
+ */
+const PLATFORM_FACTS = [
+  { value: "BOMs", label: "Every part revision kept" },
+  { value: "ECOs", label: "Routed through role-based approvals" },
+  { value: "Specs", label: "Linked to the parts that meet them" },
+  { value: "Audit", label: "Trail kept on every change" },
+];
 
 const FRAME = "relative mx-auto w-[min(1600px,calc(100%-2*clamp(12px,2.4vw,36px)))] border-x";
 const PAD = "px-[clamp(20px,3vw,48px)]";
@@ -165,12 +175,12 @@ export default function IndustryPage({ c }: { c: IndustryConfig }) {
                 </BlurReveal>
               </div>
 
-              {/* stats sheet */}
+              {/* platform facts sheet */}
               <BlurReveal delay={0.1} y={20} blur={10}>
                 <dl className="relative m-0 mt-[clamp(56px,7vw,96px)] grid grid-cols-2 border-t border-black/[0.1] lg:grid-cols-4">
                   <Cross className="-left-[5px] -top-[5px]" />
                   <Cross className="-right-[5px] -top-[5px]" />
-                  {c.stats.map((s, i) => (
+                  {PLATFORM_FACTS.map((s, i) => (
                     <div
                       key={s.label}
                       className={`group relative border-b border-black/[0.1] px-[clamp(16px,2.4vw,36px)] py-7 sm:py-9 ${i % 2 === 1 ? "border-l" : ""} ${i > 0 ? "lg:border-l" : ""}`}

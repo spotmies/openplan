@@ -10,7 +10,7 @@ import { SITE_META_DESCRIPTION, softwareApplicationLd } from "@/lib/seo/site";
 export const revalidate = 3600;
 
 export const metadata: Metadata = pageMetadata({
-  title: "OpenPlan: the AI ops platform for hardware teams",
+  title: "OpenPlan AI: BOMs, ECOs and requirements for hardware",
   description: SITE_META_DESCRIPTION,
   path: "/",
 });

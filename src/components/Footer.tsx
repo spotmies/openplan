@@ -7,16 +7,18 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "Product",
     links: [
-      { label: "Features", href: "/#features" },
-      { label: "Pricing", href: "/#pricing" },
-      { label: "Customers", href: "/customers" },
-      { label: "Docs", href: "/docs" },
+      { label: "BOM management", href: "/features/bom-management" },
+      { label: "Engineering changes", href: "/features/engineering-changes" },
+      { label: "Requirements", href: "/features/requirements-traceability" },
+      { label: "Compare", href: "/compare/spreadsheets-and-plm" },
+      { label: "Pricing", href: "/pricing" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "About", href: "/about" },
+      { label: "Who it's for", href: "/who-its-for" },
       { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
       { label: "LinkedIn", href: "https://www.linkedin.com/company/openplanai" },
@@ -41,7 +43,7 @@ const Footer = () => (
     meta={`©${new Date().getFullYear()} · OpenPlan AI Private Limited`}
     columns={COLUMNS}
     action={{ label: "Join waitlist", href: "/waitlist" }}
-    height="clamp(440px, 34vw + 300px, 560px)"
+    height="clamp(490px, 34vw + 300px, 560px)"
     palette={{ warm: "#3D68FF" }} /* dots glow the hero's brand blue (not orange) when pushed */
   />
 );

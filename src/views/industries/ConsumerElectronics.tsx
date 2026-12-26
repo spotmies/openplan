@@ -4,16 +4,10 @@ import IndustryPage, { type IndustryConfig } from "./IndustryPage";
 
 const config: IndustryConfig = {
   crumb: "Consumer electronics",
-  badge: "Global launch ready",
+  badge: "For global hardware launches",
   title: ["Consumer devices,", "launched on time."],
   lede: "Keep industrial design, hardware, firmware and launch teams on one roadmap, across every product generation you ship.",
   figure: { key: "electronics", title: "Phone on an assembly jig" },
-  stats: [
-    { value: "50%", label: "Faster to market" },
-    { value: "95%", label: "On-time launch" },
-    { value: "200+", label: "Electronics companies" },
-    { value: "500+", label: "Products launched" },
-  ],
   challenges: {
     title: ["Short cycles.", "Global scale."],
     lede: "Consumer hardware ships on fixed dates to millions of people. These are the seams OpenPlan keeps closed.",
@@ -34,12 +28,12 @@ const config: IndustryConfig = {
     ],
   },
   programs: {
-    title: ["Products that", "shipped on time."],
-    lede: "How device teams use OpenPlan to bring hardware, software and launch together.",
+    title: ["Product programs,", "run end to end."],
+    lede: "Example programs, and what OpenPlan keeps connected in each.",
     items: [
-      { title: "Smartphone platform", description: "Accelerated a flagship launch by coordinating chipset development, camera systems and Android integration.", metrics: [{ value: "4", label: "Months faster" }, { value: "50+", label: "Countries" }] },
-      { title: "Smart home ecosystem", description: "Coordinated development of smart speakers, displays and sensors with a unified software platform.", metrics: [{ value: "10+", label: "Products" }, { value: "18", label: "Months" }] },
-      { title: "Wearable device platform", description: "Integrated advanced sensors, health algorithms and companion app development.", metrics: [{ value: "6", label: "Months dev" }, { value: "5M+", label: "Units shipped" }] },
+      { title: "Smartphone platform", description: "Coordinate chipset, camera and operating system work against one launch date.", metrics: [{ value: "BOM", label: "Every revision kept" }, { value: "Dates", label: "Tied to dependencies" }] },
+      { title: "Smart home ecosystem", description: "Develop speakers, displays and sensors side by side with the software platform they share.", metrics: [{ value: "Parts", label: "Across the product line" }, { value: "Specs", label: "Shared across products" }] },
+      { title: "Wearable device platform", description: "Plan sensors, health algorithms and the companion app as one product.", metrics: [{ value: "Tests", label: "Linked to requirements" }, { value: "ECO", label: "Hardware and app teams" }] },
     ],
   },
   cta: {

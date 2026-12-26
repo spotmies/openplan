@@ -4,16 +4,10 @@ import IndustryPage, { type IndustryConfig } from "./IndustryPage";
 
 const config: IndustryConfig = {
   crumb: "Drones",
-  badge: "FAA Part 107 ready",
+  badge: "For FAA Part 107 programs",
   title: ["Drone development,", "from airframe to airspace."],
   lede: "Coordinate airframe, avionics, firmware and payload teams in one plan, and carry every flight test back to the requirement it proves.",
   figure: { key: "drone", title: "Quadcopter on a test stand" },
-  stats: [
-    { value: "60%", label: "Faster development" },
-    { value: "95%", label: "On-time delivery" },
-    { value: "300+", label: "Drone manufacturers" },
-    { value: "1,500+", label: "UAV platforms" },
-  ],
   challenges: {
     title: ["Four domains.", "One aircraft."],
     lede: "A drone only flies when mechanics, electronics, firmware and regulation land together. These are the seams OpenPlan keeps closed.",
@@ -34,24 +28,12 @@ const config: IndustryConfig = {
     ],
   },
   programs: {
-    title: ["Programs that", "made it to the air."],
-    lede: "How drone teams use OpenPlan to move from prototype to certified platform.",
+    title: ["Drone programs,", "run end to end."],
+    lede: "Example programs, and what OpenPlan keeps connected in each.",
     items: [
-      {
-        title: "Commercial delivery drone",
-        description: "Accelerated time-to-market by coordinating hardware optimization and flight control software.",
-        metrics: [{ value: "50%", label: "Faster development" }, { value: "FAA", label: "Approved" }],
-      },
-      {
-        title: "Agricultural monitoring UAV",
-        description: "Coordinated development of a multispectral imaging payload and autonomous flight software.",
-        metrics: [{ value: "30%", label: "Efficiency gain" }, { value: "EASA", label: "Certified" }],
-      },
-      {
-        title: "Search & rescue drone",
-        description: "Rapidly developed a ruggedized platform with thermal imaging and AI-powered detection.",
-        metrics: [{ value: "6", label: "Months to production" }, { value: "BVLOS", label: "Certified" }],
-      },
+      { title: "Commercial delivery drone", description: "Plan airframe optimization and flight control software against the same parts, requirements and dates.", metrics: [{ value: "BOM", label: "One structure per airframe" }, { value: "Tests", label: "Linked to requirements" }] },
+      { title: "Agricultural monitoring UAV", description: "Develop a multispectral imaging payload alongside the autonomous flight software that depends on it.", metrics: [{ value: "Specs", label: "Payload and aircraft together" }, { value: "ECO", label: "Reviewed by both teams" }] },
+      { title: "Search & rescue drone", description: "Keep a ruggedized platform, thermal imaging and onboard detection on one plan as the design changes.", metrics: [{ value: "Parts", label: "Suppliers and lead times" }, { value: "Audit", label: "Trail for every change" }] },
     ],
   },
   cta: {

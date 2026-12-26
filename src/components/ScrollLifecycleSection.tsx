@@ -6,7 +6,7 @@ const feature1 = "/assets/featureImages/F1.png";
 const feature2 = "/assets/featureImages/F2.png";
 const fai = "/assets/featureImages/kk.png";
 const requirementsImg = "/assets/featureImages/requirements.png";
-import { useNavigate } from "@/lib/router";
+import Link from "next/link";
 import BlurReveal, { BlurWords, revealEase } from "@/components/motion/BlurReveal";
 import WorkflowShowcase, { type WorkflowTip } from "@/components/WorkflowShowcase";
 import { ArchitectScreen, BomScreen, EcoScreen, RequirementsScreen } from "@/components/workflow/AssistantScreens";
@@ -25,6 +25,7 @@ const stages = [
       "One-click timeline and dependency generation.",
     ],
     cta: "Explore AI-native planning",
+    href: "/waitlist",
     image: fai, // Using an existing feature image as a placeholder
     screen: ArchitectScreen,
     tips: [
@@ -47,6 +48,7 @@ const stages = [
       "Single source of truth for engineering, QA and program management",
     ],
     cta: "Explore requirements traceability",
+    href: "/features/requirements-traceability",
     image: requirementsImg,
     screen: RequirementsScreen,
     tips: [
@@ -68,6 +70,7 @@ const stages = [
       "Version control for every part-level change",
     ],
     cta: "Explore BOM workflows",
+    href: "/features/bom-management",
     image: feature1,
     screen: BomScreen,
     tips: [
@@ -89,6 +92,7 @@ const stages = [
       "Audit trails for regulatory and internal reviews",
     ],
     cta: "Explore ECO workflows",
+    href: "/features/engineering-changes",
     image: feature2,
     screen: EcoScreen,
     tips: [
@@ -111,7 +115,6 @@ function useIsDesktop() {
 }
 
 const ScrollLifecycleSection = () => {
-  const navigate = useNavigate();
   const isDesktop = useIsDesktop();
   const [current, setCurrent] = useState(0);
   const [reached, setReached] = useState(false); // live screens wait until the section is reached
@@ -238,14 +241,13 @@ const ScrollLifecycleSection = () => {
                 </ul>
 
                 <BlurReveal y={10} blur={8}>
-                  <button
-                    type="button"
-                    onClick={() => navigate("/waitlist")}
+                  <Link
+                    href={s.href}
                     className="group inline-flex h-11 items-center gap-3 border border-black/15 px-5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-brand-ink transition-colors duration-300 ease-out hover:border-brand-ink hover:bg-brand-ink hover:text-white"
                   >
                     {s.cta}
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </button>
+                  </Link>
                 </BlurReveal>
               </article>
             );
@@ -255,7 +257,7 @@ const ScrollLifecycleSection = () => {
 
       {/* =====================  DESKTOP: sticky product screen with stage tabs  ===================== */}
       <div className="hidden lg:block">
-        <WorkflowShowcase stages={stages} onCta={() => navigate("/waitlist")} live={isDesktop === true} />
+        <WorkflowShowcase stages={stages} live={isDesktop === true} />
       </div>
 
     </section>

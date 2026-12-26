@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE_NAME } from "./site";
 
 interface PageMetaInput {
-  /** Full title as shown in the tab, e.g. "Pricing | OpenPlan". */
+  /** Full title as shown in the tab, e.g. "Pricing | OpenPlan AI". */
   title: string;
   description: string;
   /** Path of this page; becomes its canonical URL. */

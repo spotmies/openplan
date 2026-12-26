@@ -9,13 +9,13 @@ export const revalidate = 3600;
 export async function generateMetadata({ params, searchParams }: PageProps<"/blog/tag/[slug]">): Promise<Metadata> {
   const [{ slug }, sp] = await Promise.all([params, searchParams]);
   const tag = await getTag(slug);
-  if (!tag) return { title: "Not found | OpenPlan", robots: { index: false } };
+  if (!tag) return { title: "Not found | OpenPlan AI", robots: { index: false } };
   const page = pageNumber(sp.page);
   return pageMetadata({
-    title: `${tag.name}${page > 1 ? `, page ${page}` : ""} | OpenPlan Blog`,
-    description: `OpenPlan articles tagged ${tag.name}.`,
+    title: `${tag.name}${page > 1 ? `, page ${page}` : ""} | OpenPlan AI Blog`,
+    description: `OpenPlan AI articles tagged ${tag.name}.`,
     path: `/blog/tag/${slug}${page > 1 ? `?page=${page}` : ""}`,
-    kicker: "OpenPlan Blog",
+    kicker: "OpenPlan AI Blog",
     // Tag pages with a single post are thin; index them once they collect a few articles.
     noindex: (tag.postCount ?? 0) < 3,
   });

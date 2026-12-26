@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 export const revalidate = 3600;
 
 const DESCRIPTION =
-  "Practical articles on BOM management, engineering change orders, supply chain and running hardware programs, from the team building OpenPlan.";
+  "Practical articles on BOM management, engineering change orders, supply chain and running hardware programs, from the team building OpenPlan AI.";
 
 const PAGE_SIZE = 12;
 
@@ -35,10 +35,10 @@ export async function generateMetadata({ searchParams }: PageProps<"/blog">): Pr
   const page = pageNumber(sp.page);
   const searching = typeof sp.q === "string" && sp.q.trim() !== "";
   return pageMetadata({
-    title: page > 1 ? `Blog, page ${page} | OpenPlan` : "Blog: hardware operations, BOMs and engineering change | OpenPlan",
+    title: page > 1 ? `Blog, page ${page} | OpenPlan AI` : "Blog on BOMs, ECOs and hardware programs | OpenPlan AI",
     description: DESCRIPTION,
     path: page > 1 ? `/blog?page=${page}` : "/blog",
-    kicker: "OpenPlan Blog",
+    kicker: "OpenPlan AI Blog",
     // Search results are thin, duplicate pages: keep them out of the index.
     noindex: searching,
   });

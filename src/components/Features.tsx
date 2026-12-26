@@ -33,7 +33,7 @@ const features = [
   },
   {
     title: "ISO Standards",
-    description: "Compliance templates and automated reporting for ISO 9001, ISO 13485 and more.",
+    description: "Approvals, revision history and exports that help you prepare for ISO 9001 and ISO 13485 audits.",
   },
   {
     title: "Team Collaboration",
