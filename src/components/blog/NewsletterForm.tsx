@@ -21,7 +21,7 @@ export default function NewsletterForm({ source = "blog" }: { source?: string })
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (CAPTCHA_ON && !token) {
-      setError("Please complete the check above.");
+      setError("Please complete the security check.");
       return;
     }
     setState("sending");
@@ -44,19 +44,21 @@ export default function NewsletterForm({ source = "blog" }: { source?: string })
   }
 
   return (
-    <section aria-labelledby="newsletter-title" className="border border-white/[0.1] bg-[#0d0d0e] p-6 sm:p-8">
-      <p className={`${MONO_LABEL} text-brand-light`}>Newsletter</p>
-      <h2 id="newsletter-title" className="mt-3 text-[24px] font-medium leading-tight tracking-[-0.03em]">
-        New articles for hardware teams, in your inbox.
-      </h2>
-      <p className="mt-2 text-[15px] text-white/55">One email when we publish. No spam, unsubscribe in one click.</p>
+    <section aria-labelledby="newsletter-title" className="grid gap-x-16 gap-y-8 border border-white/[0.1] bg-[#0d0d0e] p-6 sm:p-8 lg:grid-cols-2 lg:p-12">
+      <div>
+        <p className={`${MONO_LABEL} text-brand-light`}>Newsletter</p>
+        <h2 id="newsletter-title" className="mt-3 max-w-[20ch] text-balance text-[26px] font-medium leading-[1.12] tracking-[-0.03em] sm:text-[32px]">
+          New articles for hardware teams, in your inbox.
+        </h2>
+        <p className="mt-3 text-[16px] text-white/60">One email when we publish. No spam, unsubscribe in one click.</p>
+      </div>
 
       {state === "done" ? (
-        <p className="mt-6 flex items-center gap-2 text-[15px] text-white" role="status">
+        <p className="flex items-center gap-2 text-[15px] text-white" role="status">
           <Check className="h-4 w-4 text-brand-light" aria-hidden /> Almost done: check your inbox and confirm your email.
         </p>
       ) : (
-        <form onSubmit={submit} className="mt-6 space-y-3">
+        <form onSubmit={submit} className="space-y-4">
           <div className="flex flex-col gap-2 sm:flex-row">
             <label htmlFor="newsletter-email" className="sr-only">
               Email address
@@ -69,18 +71,18 @@ export default function NewsletterForm({ source = "blog" }: { source?: string })
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="h-11 flex-1 border border-white/15 bg-white/[0.03] px-3.5 text-[15px] text-white outline-none placeholder:text-white/55 focus:border-brand"
+              className="h-12 w-full min-w-0 sm:flex-1 border border-white/15 bg-white/[0.03] px-3.5 text-[15px] text-white outline-none placeholder:text-white/55 focus:border-brand"
             />
             <button
               type="submit"
               disabled={state === "sending"}
-              className={`inline-flex h-11 items-center justify-center gap-2 bg-brand px-5 ${MONO_LABEL} text-[12px] text-white transition-colors hover:bg-brand-hover disabled:opacity-60`}
+              className={`inline-flex h-12 flex-none items-center justify-center gap-2 bg-brand px-5 ${MONO_LABEL} text-[12px] text-white transition-colors hover:bg-brand-hover disabled:opacity-60`}
             >
               {state === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <ArrowRight className="h-4 w-4" aria-hidden />}
               Subscribe
             </button>
           </div>
-          {CAPTCHA_ON && <CaptchaField onVerify={setToken} resetTrigger={reset} />}
+          {CAPTCHA_ON && <CaptchaField bare onVerify={setToken} resetTrigger={reset} />}
           {error && (
             <p className="text-[14px] text-red-400" role="alert">
               {error}

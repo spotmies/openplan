@@ -24,6 +24,8 @@ interface CaptchaFieldProps {
   onVerify: (token: string) => void;
   resetTrigger?: number;
   disabled?: boolean;
+  /** Just the widget: no visible label or box around it. */
+  bare?: boolean;
 }
 
 const TURNSTILE_SCRIPT_ID = "cloudflare-turnstile-script";
@@ -78,6 +80,7 @@ const CaptchaField: React.FC<CaptchaFieldProps> = ({
   onVerify,
   resetTrigger = 0,
   disabled = false,
+  bare = false,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
@@ -154,9 +157,9 @@ const CaptchaField: React.FC<CaptchaFieldProps> = ({
 
   return (
     <div className="space-y-2">
-      <Label>Security Check *</Label>
+      <Label className={bare ? "sr-only" : undefined}>Security Check *</Label>
       <div
-        className={`min-h-[65px] rounded-md border border-border/70 p-2 ${
+        className={`min-h-[65px] ${bare ? "" : "rounded-md border border-border/70 p-2"} ${
           disabled ? "opacity-50 pointer-events-none" : ""
         }`}
       >
