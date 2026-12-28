@@ -9,7 +9,7 @@ import type { BlogAuthor, BlogPost, BlogPostSummary } from "@/lib/blog/types";
 import BlogContent from "./BlogContent";
 import BlogShell from "./BlogShell";
 import NewsletterForm from "./NewsletterForm";
-import { PostGrid } from "./PostCard";
+import { PostGrid, RecentPosts } from "./PostCard";
 import ReadingProgress from "./ReadingProgress";
 import ShareBar from "./ShareBar";
 import { FRAME, MONO_LABEL, PAD } from "./ui";
@@ -21,7 +21,17 @@ const WIDTH = "mx-auto max-w-[1280px]";
  * The article page. Text is in the server HTML and visible on load (no reveal animation on content), so crawlers
  * and AI answer engines read the whole article without running JavaScript.
  */
-export default function ArticleView({ post, related, preview = false }: { post: BlogPost; related: BlogPostSummary[]; preview?: boolean }) {
+export default function ArticleView({
+  post,
+  related,
+  recent,
+  preview = false,
+}: {
+  post: BlogPost;
+  related: BlogPostSummary[];
+  recent: BlogPostSummary[];
+  preview?: boolean;
+}) {
   const url = postUrl(post.slug);
   const updated = wasUpdated(post.publishedAt, post.contentUpdatedAt);
   const crumbs = [
@@ -165,10 +175,18 @@ export default function ArticleView({ post, related, preview = false }: { post: 
                   </div>
                 )}
               </div>
+
+              {post.authors.length > 0 && (
+                <section aria-label={post.authors.length > 1 ? "About the authors" : "About the author"} className="mt-12 space-y-4 md:mt-16">
+                  {post.authors.map((a) => (
+                    <AuthorCard key={a.id} author={a} />
+                  ))}
+                </section>
+              )}
             </div>
 
             {/* Beside the article on desktop, after it on phones */}
-            <aside aria-label="About this article" className="min-w-0">
+            <aside aria-label="More from the blog" className="min-w-0">
               <div className="space-y-8 lg:sticky lg:top-28">
                 {post.toc.length > 2 && (
                   <nav aria-label="On this page" className="hidden max-h-[45vh] overflow-y-auto lg:block">
@@ -176,9 +194,7 @@ export default function ArticleView({ post, related, preview = false }: { post: 
                     <TocList toc={post.toc} />
                   </nav>
                 )}
-                {post.authors.map((a) => (
-                  <AuthorCard key={a.id} author={a} />
-                ))}
+                {recent.length > 0 && <RecentPosts posts={recent} />}
                 <ShareBar url={url} title={post.title} />
               </div>
             </aside>
