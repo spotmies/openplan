@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import ArticleView from "@/components/blog/ArticleView";
-import { getPreviewPost } from "@/lib/blog/api";
+import { getPreviewPost, getRecentPosts } from "@/lib/blog/api";
 import { PREVIEW_COOKIE } from "@/lib/blog/preview";
 
 // Drafts are never cached or indexed.
@@ -17,5 +17,5 @@ export default async function BlogPreviewPage({ params }: PageProps<"/blog/previ
 
   const post = await getPreviewPost(id, token);
   if (!post) notFound();
-  return <ArticleView post={post} related={[]} preview />;
+  return <ArticleView post={post} related={[]} recent={await getRecentPosts(post.id)} preview />;
 }

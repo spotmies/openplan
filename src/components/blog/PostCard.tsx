@@ -82,3 +82,38 @@ export function PostGrid({ posts, headingLevel = 2 }: { posts: BlogPostSummary[]
     </div>
   );
 }
+
+/**
+ * The newest posts, as a compact list beside an article. Desktop only: on phones the "Keep reading" cards follow
+ * the article directly, so this list would only repeat them.
+ */
+export function RecentPosts({ posts }: { posts: BlogPostSummary[] }) {
+  return (
+    <section aria-labelledby="recent-posts" className="hidden border border-white/[0.1] p-5 lg:block">
+      <h2 id="recent-posts" className={`${MONO_LABEL} text-white/55`}>
+        Recent blogs
+      </h2>
+      <ul className="mt-1 divide-y divide-white/[0.08]">
+        {posts.map((p) => (
+          <li key={p.id} className="group relative flex gap-4 py-4 last:pb-0">
+            <div className="relative h-[60px] w-[84px] flex-none overflow-hidden border border-white/[0.08] bg-[#111]">
+              <CoverImage post={p} sizes="84px" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="line-clamp-2 text-[15px] font-medium leading-snug tracking-[-0.01em] transition-colors group-hover:text-brand-light">
+                <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0 focus:outline-none focus-visible:underline">
+                  {p.title}
+                </Link>
+              </h3>
+              {p.publishedAt && (
+                <time dateTime={p.publishedAt} className={`mt-2 block ${MONO_LABEL} text-white/55`}>
+                  {formatDate(p.publishedAt)}
+                </time>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

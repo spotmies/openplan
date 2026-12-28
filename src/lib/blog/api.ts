@@ -123,6 +123,12 @@ export async function getRelatedPosts(slug: string): Promise<BlogPostSummary[]> 
   }
 }
 
+/** The newest posts other than the one being read. */
+export async function getRecentPosts(excludeId: string, limit = 4): Promise<BlogPostSummary[]> {
+  const { data } = await listPosts({ limit: limit + 1 });
+  return data.filter((p) => p.id !== excludeId).slice(0, limit);
+}
+
 export async function listCategories(): Promise<BlogCategory[]> {
   try {
     return await get<BlogCategory[]>("/blog/categories", []);

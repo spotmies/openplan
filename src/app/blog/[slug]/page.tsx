@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import ArticleView from "@/components/blog/ArticleView";
-import { getPost, getRelatedPosts, listPosts } from "@/lib/blog/api";
+import { getPost, getRecentPosts, getRelatedPosts, listPosts } from "@/lib/blog/api";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const revalidate = 3600;
@@ -55,6 +55,6 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   // A renamed post: 308 to its new address so links and rankings carry over.
   if ("redirectTo" in post) permanentRedirect(`/blog/${post.redirectTo}`);
 
-  const related = await getRelatedPosts(post.slug);
-  return <ArticleView post={post} related={related} />;
+  const [related, recent] = await Promise.all([getRelatedPosts(post.slug), getRecentPosts(post.id)]);
+  return <ArticleView post={post} related={related} recent={recent} />;
 }
