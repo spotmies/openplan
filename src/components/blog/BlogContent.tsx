@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AlertTriangle, ArrowUpRight, Info, Lightbulb, StickyNote } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Download, FileText, Info, Lightbulb, StickyNote } from "lucide-react";
 import { SITE_URL, isOptimizableImage, mediaUrl } from "@/lib/blog/config";
 import { PROVIDER_LABEL, embedSrc, youtubeId } from "@/lib/blog/embeds";
 import type { PMMark, PMNode } from "@/lib/blog/types";
@@ -118,6 +118,8 @@ function Node({ node }: { node: PMNode }): ReactNode {
           {str(a.caption) && <figcaption>{str(a.caption)}</figcaption>}
         </figure>
       );
+    case "blogFile":
+      return <FileCard attrs={a} />;
     case "embed":
       return <Embed attrs={a} />;
     case "callout":
@@ -230,6 +232,36 @@ function BlogImage({ attrs }: { attrs: Record<string, unknown> }) {
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
+}
+
+/** A file to download. The API sends it as an attachment, so the link saves it rather than opening it. */
+function FileCard({ attrs }: { attrs: Record<string, unknown> }) {
+  const ref = str(attrs.src);
+  if (!ref) return null;
+  const stored = ref.slice(ref.lastIndexOf("/") + 1);
+  const name = str(attrs.name) || stored;
+  const type = stored.includes(".") ? stored.slice(stored.lastIndexOf(".") + 1).toUpperCase() : "";
+  const details = [type, fileSize(num(attrs.sizeBytes))].filter(Boolean).join(" · ");
+  return (
+    <div className="blog-file">
+      <span className="blog-file-icon" aria-hidden>
+        <FileText className="h-5 w-5" />
+      </span>
+      <div className="blog-file-text">
+        <p className="blog-file-name">{name}</p>
+        {details && <p className="blog-file-details">{details}</p>}
+      </div>
+      <a href={mediaUrl(ref)} download={name} rel="nofollow" className="blog-file-button" aria-label={`Download ${name}`}>
+        <Download className="h-4 w-4" aria-hidden />
+        Download
+      </a>
+    </div>
+  );
+}
+
+function fileSize(bytes: number | undefined): string {
+  if (!bytes) return "";
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function Embed({ attrs }: { attrs: Record<string, unknown> }) {
