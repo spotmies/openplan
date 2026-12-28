@@ -8,7 +8,7 @@ import { MONO_LABEL } from "./ui";
 
 export function PostMeta({ post }: { post: BlogPostSummary }) {
   return (
-    <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${MONO_LABEL} text-white/45`}>
+    <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${MONO_LABEL} text-white/55`}>
       {post.category && <span className="text-brand-light">{post.category.name}</span>}
       {post.category && <span className="h-px w-4 bg-white/20" aria-hidden />}
       {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>}

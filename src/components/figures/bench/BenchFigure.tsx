@@ -163,6 +163,9 @@ export default function BenchFigure({ active }: { active: number }) {
   const inView = useInView(wrap);
   const still = useStillness();
   const dark = useDark();
+  // Drawn in the browser only: the eight objects are over 500 KB of paths, too much for the page's HTML.
+  const [drawn, setDrawn] = React.useState(false);
+  React.useEffect(() => setDrawn(true), []);
 
   React.useEffect(() => {
     const root = roots.current[active];
@@ -181,12 +184,12 @@ export default function BenchFigure({ active }: { active: number }) {
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [active, inView, still]);
+  }, [active, inView, still, drawn]);
 
   return (
     <div ref={wrap} className="iso bench" data-theme={dark ? "dark" : "light"}>
       <svg className="iso-svg bench-layer" viewBox={`0 ${TRIM} ${WIDTH} ${HEIGHT - TRIM}`} aria-hidden="true" focusable="false">
-        {MAT}
+        {drawn ? MAT : null}
       </svg>
       {SCENES.map((scene, i) => (
         <svg
@@ -200,7 +203,7 @@ export default function BenchFigure({ active }: { active: number }) {
           focusable="false"
         >
           <g ref={(el) => void (roots.current[i] = el)} transform={CENTER}>
-            <SceneArt scene={scene} i={i} />
+            {drawn ? <SceneArt scene={scene} i={i} /> : null}
           </g>
         </svg>
       ))}

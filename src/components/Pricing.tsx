@@ -4,14 +4,13 @@
 // hairline-ruled row with Enterprise as a full-width plate underneath. The full plan comparison
 // lives on /pricing. Mono labels, square corners, the house blue as accent.
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { useNavigate } from "@/lib/router";
 import BlurReveal, { BlurWords } from "@/components/motion/BlurReveal";
 import PlanCards, { BillingSwitch } from "@/components/pricing/PlanCards";
 
 const Pricing = () => {
   const [yearly, setYearly] = useState(true);
-  const navigate = useNavigate();
 
   return (
     <section id="pricing" className="relative bg-white text-brand-ink">
@@ -27,7 +26,7 @@ const Pricing = () => {
               </BlurReveal>
               <h2 className="mt-7 text-balance text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.04em]">
                 <BlurWords text="Start free." delay={0.05} />{" "}
-                <span className="block text-neutral-400">
+                <span className="block text-neutral-500">
                   <BlurWords text="Scale with the program." delay={0.18} />
                 </span>
               </h2>
@@ -49,16 +48,15 @@ const Pricing = () => {
           </BlurReveal>
 
           {/* Foot */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-400">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-500">
             <span>Prices in USD · Taxes may apply</span>
-            <button
-              type="button"
-              onClick={() => navigate("/pricing#compare")}
+            <Link
+              href="/pricing#compare"
               className="group inline-flex items-center gap-1.5 text-brand-ink transition-colors hover:text-brand"
             >
               Compare all plans in detail
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.75} />
-            </button>
+            </Link>
           </div>
         </div>
       </div>

@@ -11,6 +11,9 @@
  * screens it drifts on its own and keeps clear of the copy. A large industrial robot arm stands on
  * a shelf and reaches toward the pointer on springs (2-link IK), with a reticle where it reaches.
  * Clicking sends a ring of light across the shelves.
+ *
+ * `still` (phones) paints only the resting shelves, once: no light, arm or animation loop, which kept
+ * the main thread busy for seconds on a phone.
  */
 
 type Layer = "grid" | "back" | "shelf" | "prod" | "detail";
@@ -862,7 +865,7 @@ export class ShelfGlow {
   running = false; dead = false;
   private off: (() => void)[] = [];
 
-  constructor(el: HTMLElement) {
+  constructor(el: HTMLElement, private readonly still = false) {
     this.el = el;
     this.reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.touch = matchMedia("(hover: none), (pointer: coarse)").matches;
@@ -887,7 +890,8 @@ export class ShelfGlow {
       return c;
     });
     this.light.append(this.fx, ...this.auras);
-    el.append(this.base, this.figEl, this.light, this.cue);
+    if (still) el.append(this.base);
+    else el.append(this.base, this.figEl, this.light, this.cue);
     this.fxCtx = this.fx.getContext("2d")!;
     this.sCtx = this.scratch.getContext("2d")!;
     this.sprite = (() => {
@@ -901,7 +905,8 @@ export class ShelfGlow {
       x.fillRect(22, 22, 4, 4);
       return c;
     })();
-    this.bind();
+    this.bindResize();
+    if (!still) this.bind();
     this.resize();
     requestAnimationFrame(() => el.classList.add("is-ready"));
     this.loop = this.loop.bind(this);
@@ -950,6 +955,20 @@ export class ShelfGlow {
     window.addEventListener("pointerdown", down, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
     window.addEventListener("blur", leave);
+    const io = new IntersectionObserver((es) => (es[es.length - 1].isIntersecting ? this.start() : this.stop()));
+    io.observe(this.el);
+    const vis = () => (document.hidden ? this.stop() : this.start());
+    document.addEventListener("visibilitychange", vis);
+    this.off.push(() => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerdown", down);
+      document.documentElement.removeEventListener("pointerleave", leave);
+      window.removeEventListener("blur", leave);
+      document.removeEventListener("visibilitychange", vis);
+      io.disconnect();
+    });
+  }
+  private bindResize() {
     let t = 0, raf = 0;
     const onResize = () => {
       cancelAnimationFrame(raf);
@@ -960,21 +979,11 @@ export class ShelfGlow {
     window.addEventListener("resize", onResize);
     const ro = new ResizeObserver(onResize);
     ro.observe(this.el);
-    const io = new IntersectionObserver((es) => (es[es.length - 1].isIntersecting ? this.start() : this.stop()));
-    io.observe(this.el);
-    const vis = () => (document.hidden ? this.stop() : this.start());
-    document.addEventListener("visibilitychange", vis);
     this.off.push(() => {
       clearTimeout(t);
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerdown", down);
-      document.documentElement.removeEventListener("pointerleave", leave);
-      window.removeEventListener("blur", leave);
-      document.removeEventListener("visibilitychange", vis);
       ro.disconnect();
-      io.disconnect();
     });
   }
   private leave() {
@@ -995,7 +1004,7 @@ export class ShelfGlow {
     this.el.classList.remove("is-ready");
   }
   start() {
-    if (this.running || this.dead) return;
+    if (this.running || this.dead || this.still) return;
     this.running = true;
     this.last = performance.now();
     requestAnimationFrame(this.loop);
@@ -1012,7 +1021,7 @@ export class ShelfGlow {
     if (W * H * dpr * dpr > this.cfg.maxPixels) dpr = Math.sqrt(this.cfg.maxPixels / (W * H));
     if (W === this.W && H === this.H && dpr === this.dpr) return;
     this.W = W; this.H = H; this.dpr = dpr;
-    for (const c of [this.base, this.figEl, this.fx, this.lit, this.core, this.scratch, this.figLit]) {
+    for (const c of this.still ? [this.base] : [this.base, this.figEl, this.fx, this.lit, this.core, this.scratch, this.figLit]) {
       c.width = Math.round(W * dpr);
       c.height = Math.round(H * dpr);
     }
@@ -1020,6 +1029,7 @@ export class ShelfGlow {
     this.scene = buildScene(W, H, this.cfg.seed, W < 1024);
     this.sparkleDots = this.scene.dots.filter((d) => d.sp);
     this.paintBase();
+    if (this.still) return;
     this.paintLit();
     this.paintCore();
     this.seedDust();
@@ -1176,7 +1186,7 @@ export class ShelfGlow {
   }
 
   /* ---- loop ---- */
-  private still() {
+  private settled() {
     return this.I === 0 && this.It === 0 && !this.ripples.length && !this.intro && this.cueA < 0.01 &&
       Math.abs(this.vYaw) + Math.abs(this.vPitch) + Math.abs(this.vReach) < 0.05 && (this.headA < 0.005 || this.headA > 0.995) &&
       Math.abs(this.awake - this.awakeTarget()) < 0.005;
@@ -1184,7 +1194,7 @@ export class ShelfGlow {
   loop(t: number) {
     if (!this.running) return;
     const dt = Math.min(0.05, Math.max(0, (t - this.last) / 1000));
-    if (this.paused() || (this.still() && dt < 1 / 30 - 0.004) || (this.reduced && this.still())) {
+    if (this.paused() || (this.settled() && dt < 1 / 30 - 0.004) || (this.reduced && this.settled())) {
       if (this.paused() || this.reduced) this.last = t;
       requestAnimationFrame(this.loop);
       return;

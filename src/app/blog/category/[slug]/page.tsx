@@ -9,14 +9,14 @@ export const revalidate = 3600;
 export async function generateMetadata({ params, searchParams }: PageProps<"/blog/category/[slug]">): Promise<Metadata> {
   const [{ slug }, sp] = await Promise.all([params, searchParams]);
   const category = await getCategory(slug);
-  if (!category) return { title: "Not found | OpenPlan", robots: { index: false } };
+  if (!category) return { title: "Not found | OpenPlan AI", robots: { index: false } };
   const page = pageNumber(sp.page);
   const path = `/blog/category/${slug}${page > 1 ? `?page=${page}` : ""}`;
   return pageMetadata({
-    title: `${category.seoTitle || category.name}${page > 1 ? `, page ${page}` : ""} | OpenPlan Blog`,
+    title: `${category.seoTitle || category.name}${page > 1 ? `, page ${page}` : ""} | OpenPlan AI Blog`,
     description: category.seoDescription || category.description || `Articles about ${category.name.toLowerCase()} for hardware teams.`,
     path,
-    kicker: "OpenPlan Blog",
+    kicker: "OpenPlan AI Blog",
   });
 }
 

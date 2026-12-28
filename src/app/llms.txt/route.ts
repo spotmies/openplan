@@ -1,6 +1,6 @@
 import { listPosts } from "@/lib/blog/api";
 import { SITE_URL } from "@/lib/blog/config";
-import { SITE_DESCRIPTION } from "@/lib/seo/site";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo/site";
 
 export const revalidate = 3600;
 
@@ -10,21 +10,24 @@ export const revalidate = 3600;
 export async function GET() {
   const { data } = await listPosts({ limit: 50 });
   const pages: Array<[string, string, string]> = [
-    ["Home", "/", "What OpenPlan is and who it is for"],
+    ["Home", "/", "What OpenPlan AI is and who it is for"],
     ["Pricing", "/pricing", "Plans, per-project pricing and what is included"],
     ["Security", "/security", "How customer data is protected, including encryption at rest"],
-    ["Customers", "/customers", "Teams using OpenPlan"],
-    ["Docs", "/docs", "Product documentation"],
-    ["Medtech", "/industries/medtech", "OpenPlan for medical device teams"],
-    ["Drones", "/industries/drone", "OpenPlan for drone and UAV teams"],
-    ["Automotive", "/industries/automotive", "OpenPlan for automotive hardware teams"],
-    ["Consumer electronics", "/industries/consumer-electronics", "OpenPlan for consumer electronics teams"],
-    ["Industrial equipment", "/industries/industrial-equipment", "OpenPlan for industrial equipment makers"],
+    ["BOM management", "/features/bom-management", "Multi-level BOMs with approvals, revision history and cost"],
+    ["Engineering changes", "/features/engineering-changes", "Engineering change orders from draft to release"],
+    ["Requirements traceability", "/features/requirements-traceability", "Requirements linked to parts, tests and changes"],
+    ["Compared with spreadsheets and PLM", "/compare/spreadsheets-and-plm", "When each option fits"],
+    ["Who it is for", "/who-its-for", "Roles and industries, and when it is not a fit"],
+    ["Medtech", "/industries/medtech", "OpenPlan AI for medical device teams"],
+    ["Drones", "/industries/drone", "OpenPlan AI for drone and UAV teams"],
+    ["Automotive", "/industries/automotive", "OpenPlan AI for automotive hardware teams"],
+    ["Consumer electronics", "/industries/consumer-electronics", "OpenPlan AI for consumer electronics teams"],
+    ["Industrial equipment", "/industries/industrial-equipment", "OpenPlan AI for industrial equipment makers"],
     ["About", "/about", "The company and team"],
     ["Contact", "/contact", "How to reach us"],
   ];
 
-  const body = `# OpenPlan
+  const body = `# ${SITE_NAME}
 
 > ${SITE_DESCRIPTION}
 

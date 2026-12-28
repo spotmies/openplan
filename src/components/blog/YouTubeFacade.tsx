@@ -31,6 +31,8 @@ export default function YouTubeFacade({ id, title, src }: { id: string; title: s
       <img
         src={`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`}
         alt=""
+        width={480}
+        height={360}
         loading="lazy"
         className="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100"
       />

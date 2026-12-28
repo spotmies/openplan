@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { P, Slab, clamp01, ease, leftM, rightM, topM, type O } from "./iso";
 
-const VB = "0 0 360 234";
+export const FIG_VIEWBOX = "0 0 360 234";
 const f = (n: number) => Math.round(n * 100) / 100;
 
 /** Seconds of figure time, advancing at `rate` while `run` is true. */
@@ -60,7 +60,7 @@ export type FigProps = { run: boolean; still: boolean; onRead?: (s: string) => v
 function Svg({ label, children }: { label: string; children: ReactNode }) {
   return (
     <svg
-      viewBox={VB}
+      viewBox={FIG_VIEWBOX}
       role="img"
       aria-label={label}
       className="ops-msvg"

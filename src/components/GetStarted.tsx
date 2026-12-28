@@ -63,7 +63,7 @@ function PlateHeader({ label, meta, tone, pulse = false }: { label: string; meta
         </span>
         <span className="truncate">{label}</span>
       </span>
-      <span className="flex-none text-white/40">{meta}</span>
+      <span className="flex-none text-white/55">{meta}</span>
     </div>
   );
 }
@@ -97,7 +97,7 @@ function ImportList() {
             <span className="min-w-0 flex-1 truncate font-mono text-[13px] text-white/90 transition-transform duration-200 group-hover/file:translate-x-0.5">
               {name}
             </span>
-            <span className="flex-none font-mono text-[11px] text-white/35 transition-colors duration-200 group-hover/file:text-white/60">{size}</span>
+            <span className="flex-none font-mono text-[11px] text-white/55 transition-colors duration-200 group-hover/file:text-white/60">{size}</span>
             <motion.span
               aria-hidden
               className="grid h-[16px] w-[16px] flex-none place-items-center"
@@ -207,7 +207,7 @@ function ApprovalPlate() {
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-[13px] leading-tight text-white/90">{a.name}</span>
-                  <span className="truncate font-mono text-[10px] uppercase leading-tight tracking-[0.06em] text-white/40">{a.role}</span>
+                  <span className="truncate font-mono text-[10px] uppercase leading-tight tracking-[0.06em] text-white/55">{a.role}</span>
                 </span>
                 <span className="flex flex-none items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.06em]">
                   {ok ? (
@@ -219,7 +219,7 @@ function ApprovalPlate() {
                       <span className="h-[6px] w-[6px] animate-pulse" style={{ background: BLUE }} /> Reviewing
                     </span>
                   ) : (
-                    <span className="text-white/35">Pending</span>
+                    <span className="text-white/55">Pending</span>
                   )}
                 </span>
               </motion.li>
@@ -342,7 +342,7 @@ function Graph({ draft }: { draft: boolean }) {
           animate={on ? { opacity: 1, x: 0 } : undefined}
           transition={{ duration: 0.5, ease: revealEase, delay: base - 0.2 }}
         >
-          <span className="font-mono text-[10px] uppercase leading-none tracking-[0.08em] text-white/45">System</span>
+          <span className="font-mono text-[10px] uppercase leading-none tracking-[0.08em] text-white/55">System</span>
           <span className="mt-1.5 truncate text-[14px] leading-none">{SYSTEM}</span>
         </motion.div>
 

@@ -30,16 +30,15 @@ export default function BlurReveal({ delay = 0, y = 18, blur = 14, duration = 0.
   );
 }
 
-/** Splits a heading into words that blur into focus one after another. */
+/** Splits a heading into words that blur into focus one after another. Screen readers read the words as they are. */
 export function BlurWords({ text, className = "", delay = 0, stagger = 0.06 }: { text: string; className?: string; delay?: number; stagger?: number }) {
   const reduce = useReducedMotion();
   const words = text.split(" ");
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
       {words.map((w, i) => (
         <motion.span
           key={`${w}-${i}`}
-          aria-hidden
           className="inline-block"
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: "0.35em", filter: "blur(12px)" }}
           whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}

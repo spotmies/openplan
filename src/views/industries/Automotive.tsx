@@ -4,16 +4,10 @@ import IndustryPage, { type IndustryConfig } from "./IndustryPage";
 
 const config: IndustryConfig = {
   crumb: "Automotive",
-  badge: "ISO 26262 ready",
+  badge: "For ISO 26262 programs",
   title: ["Vehicle programs,", "engineered as one system."],
   lede: "Powertrain, body, infotainment and ADAS teams plan against one vehicle, with safety and supplier work traced to every ECU.",
   figure: { key: "automotive", title: "EV platform on stands" },
-  stats: [
-    { value: "50+", label: "OEMs & suppliers" },
-    { value: "200+", label: "Vehicle programs" },
-    { value: "99%", label: "On-time delivery" },
-    { value: "35%", label: "Dev acceleration" },
-  ],
   challenges: {
     title: ["Thousands of parts.", "One vehicle."],
     lede: "Modern vehicles are networks of systems built by hundreds of teams. These are the seams OpenPlan keeps closed.",
@@ -35,12 +29,12 @@ const config: IndustryConfig = {
     ],
   },
   programs: {
-    title: ["Programs that", "made it to the road."],
-    lede: "How vehicle teams use OpenPlan to keep every domain moving together.",
+    title: ["Vehicle programs,", "run end to end."],
+    lede: "Example programs, and what OpenPlan keeps connected in each.",
     items: [
-      { title: "Electric vehicle platform", description: "Accelerated EV platform development by coordinating battery systems, powertrain and charging infrastructure.", metrics: [{ value: "30%", label: "Faster development" }, { value: "150+", label: "ECUs coordinated" }] },
-      { title: "Autonomous vehicle system", description: "Coordinated development of perception systems, decision-making algorithms and vehicle control systems.", metrics: [{ value: "5", label: "Teams synced" }, { value: "1000+", label: "Requirements" }] },
-      { title: "Connected vehicle platform", description: "Integrated telematics, infotainment and V2X communication systems with cybersecurity compliance.", metrics: [{ value: "50+", label: "Features launched" }, { value: "0", label: "Security incidents" }] },
+      { title: "Electric vehicle platform", description: "Coordinate battery systems, powertrain and charging infrastructure on one dependency-aware plan.", metrics: [{ value: "BOM", label: "Across every system" }, { value: "Dates", label: "Tied to dependencies" }] },
+      { title: "Autonomous vehicle system", description: "Develop perception, decision-making and vehicle control against a shared set of requirements.", metrics: [{ value: "Specs", label: "Shared across teams" }, { value: "Tests", label: "Linked to requirements" }] },
+      { title: "Connected vehicle platform", description: "Plan telematics, infotainment and V2X work together, with cybersecurity requirements in view.", metrics: [{ value: "ECO", label: "Impact seen before approval" }, { value: "Audit", label: "Trail for every change" }] },
     ],
   },
   cta: {

@@ -252,7 +252,7 @@ function Embed({ attrs }: { attrs: Record<string, unknown> }) {
         </div>
       ) : (
         <a href={url} target="_blank" rel="noopener noreferrer" className="blog-embed-card">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">{PROVIDER_LABEL[provider] ?? "Link"}</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">{PROVIDER_LABEL[provider] ?? "Link"}</span>
           <span className="mt-1 block text-white">{str(attrs.title) || url}</span>
           <ArrowUpRight className="absolute right-4 top-4 h-4 w-4 text-white/50" aria-hidden />
         </a>

@@ -449,7 +449,7 @@ html.dark :is(nav, footer, .bg-brand, .bg-black, .bg-\[\#0A0A0B\], .bg-\[\#0E0E1
   --c-n100: 28 28 31;
   --c-n200: 44 44 48;
   --c-n300: 66 66 71;
-  --c-n400: 118 118 124;
+  --c-n400: 130 130 136;
   --c-n500: 146 146 152;
   --c-n600: 172 172 178;
   --c-n700: 202 202 207;
@@ -475,3 +475,36 @@ html.dark .theme-ico-sun {
   transform: rotate(-60deg) scale(0.6);
 }
 
+/* hero copy eases in without waiting for JavaScript */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+  }
+}
+
+/* logo strip (LogoMarquee): slides by one copy of the logos, pauses under the pointer */
+@keyframes logo-marquee {
+  to {
+    transform: translateX(calc(-50% - var(--gap) / 2));
+  }
+}
+.logo-marquee {
+  animation: logo-marquee linear infinite;
+}
+.logo-marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    animation: none;
+  }
+}

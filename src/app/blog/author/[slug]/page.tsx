@@ -12,11 +12,11 @@ export const revalidate = 3600;
 export async function generateMetadata({ params, searchParams }: PageProps<"/blog/author/[slug]">): Promise<Metadata> {
   const [{ slug }, sp] = await Promise.all([params, searchParams]);
   const author = await getAuthor(slug);
-  if (!author) return { title: "Not found | OpenPlan", robots: { index: false } };
+  if (!author) return { title: "Not found | OpenPlan AI", robots: { index: false } };
   const page = pageNumber(sp.page);
   return pageMetadata({
-    title: `${author.name}${author.jobTitle ? `, ${author.jobTitle}` : ""} | OpenPlan Blog`,
-    description: author.bio?.slice(0, 160) || `Articles by ${author.name} on the OpenPlan blog.`,
+    title: `${author.name}${author.jobTitle ? `, ${author.jobTitle}` : ""} | OpenPlan AI Blog`,
+    description: author.bio?.slice(0, 160) || `Articles by ${author.name} on the OpenPlan AI blog.`,
     path: `/blog/author/${slug}${page > 1 ? `?page=${page}` : ""}`,
     type: "profile",
     kicker: "Author",

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { ComponentType } from "react";
 import type { ScreenProps } from "@/components/workflow/screen-kit";
 import "./workflow-tour.css";
@@ -38,6 +39,7 @@ export interface WorkflowStage {
   title: string;
   description: string;
   cta: string;
+  href: string;
   image: string;
   /** live, self-playing product screen; falls back to `image` */
   screen?: ComponentType<ScreenProps>;
@@ -55,7 +57,7 @@ const EASE = "cubic-bezier(0.22,1,0.36,1)";
 
 const SHOW_TIPS = false;
 
-export default function WorkflowShowcase({ stages, onCta, live = true }: { stages: WorkflowStage[]; onCta: () => void; live?: boolean }) {
+export default function WorkflowShowcase({ stages, live = true }: { stages: WorkflowStage[]; live?: boolean }) {
   const [active, setActive] = useState(0);
   // Live screens are heavy: keep only the active one mounted, plus the one fading out.
   const [leaving, setLeaving] = useState<number | null>(null);
@@ -161,17 +163,16 @@ export default function WorkflowShowcase({ stages, onCta, live = true }: { stage
                 >
                   <div className="sticky top-[calc(50vh-130px)]">
                     <p className="m-0 flex items-baseline gap-3 font-mono text-[13px] uppercase leading-none tracking-[0.1em] text-neutral-600">
-                      <span className={on ? "text-brand" : "text-neutral-400"}>{String(i + 1).padStart(2, "0")}</span>
+                      <span className={on ? "text-brand-light" : "text-neutral-400"}>{String(i + 1).padStart(2, "0")}</span>
                       {s.shortLabel}
                     </p>
                     <h3 className="mt-[22px] text-balance text-[clamp(1.75rem,2.3vw,2.4rem)] font-medium leading-[1.1] tracking-[-0.035em] text-brand-ink">
                       {s.title}
                     </h3>
                     <p className="mt-4 max-w-[34ch] text-pretty text-[16px] leading-[1.6] text-neutral-600">{s.description}</p>
-                    <button
-                      type="button"
+                    <Link
+                      href={s.href}
                       tabIndex={on ? 0 : -1}
-                      onClick={onCta}
                       className="group mt-6 inline-flex items-center gap-1.5 text-[14px] text-neutral-600 transition-colors duration-200 ease-out hover:text-brand-ink"
                     >
                       {s.cta}
@@ -179,7 +180,7 @@ export default function WorkflowShowcase({ stages, onCta, live = true }: { stage
                         className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         strokeWidth={1.75}
                       />
-                    </button>
+                    </Link>
                   </div>
                 </li>
               );
@@ -217,7 +218,7 @@ export default function WorkflowShowcase({ stages, onCta, live = true }: { stage
                         className={`absolute left-0 top-[-3px] h-[3px] w-0 motion-reduce:transition-none ${on ? "bg-brand" : "bg-brand-ink"}`}
                         style={{ transition: `width .5s ${EASE}` }}
                       />
-                      <span className={`shrink-0 tabular-nums ${on ? "text-brand" : "text-neutral-400"}`}>{String(i + 1).padStart(2, "0")}</span>
+                      <span className={`shrink-0 tabular-nums ${on ? "text-brand-light" : "text-neutral-400"}`}>{String(i + 1).padStart(2, "0")}</span>
                       <span className={`truncate ${on ? "font-medium" : ""}`}>{TAB_LABEL[s.shortLabel] ?? s.shortLabel}</span>
                       {on && (
                         <span aria-hidden className="relative ml-auto flex h-1.5 w-1.5 shrink-0">
@@ -242,7 +243,7 @@ export default function WorkflowShowcase({ stages, onCta, live = true }: { stage
                     return (
                       <div
                         key={s.id}
-                        aria-hidden={!on}
+                        aria-hidden={!on || !!s.screen} // a live screen is a picture made of sample data
                         className="absolute inset-0 motion-reduce:transition-none"
                         style={{
                           opacity: on ? 1 : 0,

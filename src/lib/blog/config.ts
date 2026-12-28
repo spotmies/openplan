@@ -10,7 +10,7 @@ export const BLOG_SITE_SECRET = process.env.BLOG_SITE_SECRET || "";
 /** How long cached blog data may be served before a background refresh (the backend also revalidates on publish). */
 export const BLOG_REVALIDATE_SECONDS = 3600;
 
-export const BLOG_NAME = "OpenPlan Blog";
+export const BLOG_NAME = "OpenPlan AI Blog";
 
 /**
  * Hosts whose images next/image may optimize: the API's own host. Anything else (or no API configured) is

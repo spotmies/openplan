@@ -21,7 +21,7 @@ export default function Pagination({ meta, basePath, query = {} }: { meta: PageM
       ) : (
         <span />
       )}
-      <span className={`${MONO_LABEL} text-white/40`}>
+      <span className={`${MONO_LABEL} text-white/55`}>
         Page {meta.page} of {meta.totalPages}
       </span>
       {meta.hasNextPage ? (

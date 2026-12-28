@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/blog/config";
+import { plans } from "@/lib/pricing";
 
 /** The company, as search engines and AI answer engines should identify it. */
 export const ORGANIZATION = {
@@ -20,14 +21,15 @@ export const ORGANIZATION = {
   },
 };
 
-export const SITE_NAME = "OpenPlan";
+/** The name for search engines, titles and social cards. The logo and running copy may say OpenPlan. */
+export const SITE_NAME = "OpenPlan AI";
 
 export const SITE_DESCRIPTION =
-  "OpenPlan is the AI operations platform for hardware teams: BOMs, engineering changes, requirements, projects and suppliers in one place, alongside your PLM. Built for medtech, drones, automotive, consumer electronics and industrial equipment.";
+  "OpenPlan AI is the operations platform for hardware teams: BOMs, engineering changes, requirements, projects and suppliers in one place, alongside your PLM. Built for medtech, drones, automotive, consumer electronics and industrial equipment.";
 
 /** Under 160 characters, for meta descriptions. */
 export const SITE_META_DESCRIPTION =
-  "OpenPlan is the AI operations platform for hardware teams: BOMs, engineering changes, requirements and suppliers in one place, alongside your PLM.";
+  "OpenPlan AI is the operations platform for hardware teams: BOMs, engineering changes, requirements and suppliers in one place, alongside your PLM.";
 
 export function organizationLd() {
   return {
@@ -53,20 +55,40 @@ export function websiteLd() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
+    alternateName: ORGANIZATION.alternateName,
     url: SITE_URL,
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
 }
 
+/** One offer per plan with a public price, as shown on the pricing page (which opens on yearly billing). */
+function planOffers() {
+  return Object.values(plans)
+    .filter((p) => p.price.yearly.startsWith("$"))
+    .map((p) => {
+      const free = p.price.yearly === "$0";
+      return {
+        "@type": "Offer",
+        name: p.name,
+        price: p.price.yearly.slice(1),
+        priceCurrency: "USD",
+        description: free ? p.note.yearly : `Per project per month, billed yearly. ${p.price.monthly} billed monthly.`,
+        url: `${SITE_URL}/pricing`,
+      };
+    });
+}
+
 export function softwareApplicationLd() {
   return {
     "@type": "SoftwareApplication",
-    name: "OpenPlan",
+    "@id": `${SITE_URL}/#software`,
+    name: SITE_NAME,
+    alternateName: ORGANIZATION.alternateName,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     publisher: { "@id": `${SITE_URL}/#organization` },
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free plan available" },
+    offers: planOffers(),
   };
 }

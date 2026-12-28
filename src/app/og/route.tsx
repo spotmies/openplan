@@ -6,7 +6,7 @@ import { ImageResponse } from "next/og";
  */
 export function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const title = (searchParams.get("title") || "OpenPlan").slice(0, 140);
+  const title = (searchParams.get("title") || "OpenPlan AI").slice(0, 140);
   const kicker = (searchParams.get("kicker") || "OpenPlan AI").slice(0, 40);
 
   return new ImageResponse(

@@ -17,16 +17,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post || "redirectTo" in post) return { title: "Article not found | OpenPlan", robots: { index: false } };
+  if (!post || "redirectTo" in post) return { title: "Article not found | OpenPlan AI", robots: { index: false } };
 
   const image = post.ogImage ?? post.cover;
   const base = pageMetadata({
-    title: `${post.seoTitle || post.title} | OpenPlan Blog`,
+    title: `${post.seoTitle || post.title} | OpenPlan AI Blog`,
     description: post.seoDescription || post.excerpt,
     path: `/blog/${post.slug}`,
     type: "article",
     noindex: post.noindex,
-    kicker: post.category?.name ?? "OpenPlan Blog",
+    kicker: post.category?.name ?? "OpenPlan AI Blog",
     image: image
       ? { url: image.url, width: image.width ?? undefined, height: image.height ?? undefined, alt: post.coverAlt || image.alt || post.title }
       : undefined,
