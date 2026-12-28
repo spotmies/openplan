@@ -1,10 +1,13 @@
-/* Article body on the dark blog surface. Measure ~68ch; headings in the site's tight grotesk. */
+/* Article body on the dark blog surface. Fills its column (ArticleView sets the width), so the text lines up with the
+   cover image; headings in the site's tight grotesk. */
 
 .blog-prose {
   color: rgba(255, 255, 255, 0.78);
   font-size: 1.125rem;
   line-height: 1.75;
-  max-width: 68ch;
+}
+@media (min-width: 1024px) {
+  .blog-prose { font-size: 1.1875rem; }
 }
 .blog-prose > * + * { margin-top: 1.15em; }
 .blog-prose p, .blog-prose li { text-wrap: pretty; }
@@ -86,10 +89,6 @@
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.45);
   text-align: center;
-}
-@media (min-width: 1024px) {
-  .blog-prose .blog-figure--wide { margin-left: -8%; margin-right: -8%; }
-  .blog-prose .blog-figure--full { width: min(1200px, 90vw); margin-left: 50%; transform: translateX(-50%); max-width: none; }
 }
 
 .blog-prose .blog-callout {

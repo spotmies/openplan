@@ -47,7 +47,7 @@ export function CoverImage({
 export default function PostCard({ post, headingLevel = 2 }: { post: BlogPostSummary; headingLevel?: 2 | 3 }) {
   const H = `h${headingLevel}` as "h2" | "h3";
   return (
-    <article className="group relative flex h-full flex-col bg-[#0A0A0B] p-5 transition-colors duration-300 ease-out hover:bg-[#0f0f11] sm:p-6">
+    <article className="group relative flex h-full flex-col bg-[#0A0A0B] p-5 shadow-[0_0_0_1px_#232324] transition-colors duration-300 ease-out hover:bg-[#0f0f11] sm:p-6">
       <div className="relative aspect-[1.91/1] overflow-hidden border border-white/[0.08] bg-[#111]">
         <CoverImage
           post={post}
@@ -74,7 +74,8 @@ export default function PostCard({ post, headingLevel = 2 }: { post: BlogPostSum
 
 export function PostGrid({ posts, headingLevel = 2 }: { posts: BlogPostSummary[]; headingLevel?: 2 | 3 }) {
   return (
-    <div className="grid gap-px border border-white/[0.1] bg-white/[0.1] md:grid-cols-2 xl:grid-cols-3">
+    // Each card draws its own hairline, so a last row that isn't full stays empty instead of showing a grey block.
+    <div className="grid gap-px p-px md:grid-cols-2 xl:grid-cols-3">
       {posts.map((p) => (
         <PostCard key={p.id} post={p} headingLevel={headingLevel} />
       ))}
