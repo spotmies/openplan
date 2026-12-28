@@ -4,7 +4,7 @@
 // figure card, pinned mid-screen. Middle: a rail of three nodes. Right: three steps; the one that
 // has crossed the middle of the screen is active.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react";
-import { CheckerFig, RouterFig, ScannerFig, type FigProps } from "./TourFigures";
+import { CheckerFig, FIG_VIEWBOX, RouterFig, ScannerFig, type FigProps } from "./TourFigures";
 import { useOnScreen, useReducedMotion, useReveal } from "./useSlideBits";
 
 type Step = {
@@ -100,7 +100,10 @@ function Roulette({ words }: { words: string[] }) {
   );
 }
 
-function FigCard({ step, run, still }: { step: Step; run: boolean; still: boolean }) {
+/** `first`: draw it in the server HTML. The others keep their space and are drawn in the browser. */
+function FigCard({ step, run, still, first = false }: { step: Step; run: boolean; still: boolean; first?: boolean }) {
+  const [drawn, setDrawn] = useState(first);
+  useEffect(() => setDrawn(true), []);
   const [read, setRead] = useState("");
   const onRead = useCallback((s: string) => setRead(s), []);
   const { Comp } = step.fig;
@@ -111,7 +114,7 @@ function FigCard({ step, run, still }: { step: Step; run: boolean; still: boolea
         <span>{step.fig.name}</span>
       </div>
       <div className="ops-figStage">
-        <Comp run={run} still={still} onRead={onRead} />
+        {drawn ? <Comp run={run} still={still} onRead={onRead} /> : <svg viewBox={FIG_VIEWBOX} className="ops-msvg" aria-hidden="true" />}
       </div>
       <figcaption className="ops-figFoot">
         <span>{step.fig.hint}</span>
@@ -226,7 +229,7 @@ export default function TourSlide() {
             <div className="ops-figs">
               {STEPS.map((s, k) => (
                 <div key={k} className="ops-slot" data-on={k === active ? "" : undefined} aria-hidden={k !== active}>
-                  <FigCard step={s} run={onScreen && k === active} still={reduced} />
+                  <FigCard step={s} run={onScreen && k === active} still={reduced} first={k === 0} />
                 </div>
               ))}
             </div>

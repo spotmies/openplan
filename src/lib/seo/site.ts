@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/blog/config";
+import { plans } from "@/lib/pricing";
 
 /** The company, as search engines and AI answer engines should identify it. */
 export const ORGANIZATION = {
@@ -60,6 +61,23 @@ export function websiteLd() {
   };
 }
 
+/** One offer per plan with a public price, as shown on the pricing page (which opens on yearly billing). */
+function planOffers() {
+  return Object.values(plans)
+    .filter((p) => p.price.yearly.startsWith("$"))
+    .map((p) => {
+      const free = p.price.yearly === "$0";
+      return {
+        "@type": "Offer",
+        name: p.name,
+        price: p.price.yearly.slice(1),
+        priceCurrency: "USD",
+        description: free ? p.note.yearly : `Per project per month, billed yearly. ${p.price.monthly} billed monthly.`,
+        url: `${SITE_URL}/pricing`,
+      };
+    });
+}
+
 export function softwareApplicationLd() {
   return {
     "@type": "SoftwareApplication",
@@ -71,6 +89,6 @@ export function softwareApplicationLd() {
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     publisher: { "@id": `${SITE_URL}/#organization` },
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free plan available" },
+    offers: planOffers(),
   };
 }

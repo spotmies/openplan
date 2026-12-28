@@ -263,7 +263,9 @@ const Navigation = () => {
         <Link href="/" className="flex shrink-0 items-center gap-2" onClick={handleLogoClick}>
           <img
             src={whiteLogo}
-            alt="OpenPlan"
+            alt="" /* the name is written next to it */
+            width={20}
+            height={20}
             className={`h-5 w-5 object-contain transition-all duration-300 ${isScrolledToLight ? "brightness-0" : "brightness-0 invert"}`}
           />
           <span

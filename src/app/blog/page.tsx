@@ -95,7 +95,7 @@ export default async function BlogIndexPage({ searchParams }: PageProps<"/blog">
             </div>
             {/* A plain GET form: search works without JavaScript and results are shareable URLs. */}
             <form action="/blog" role="search" className="flex w-full items-center gap-2.5 border border-white/15 bg-white/[0.03] px-3.5 py-2.5 transition-colors focus-within:border-brand lg:w-[320px]">
-              <Search className="h-4 w-4 flex-none text-white/40" aria-hidden />
+              <Search className="h-4 w-4 flex-none text-white/55" aria-hidden />
               <label htmlFor="blog-search" className="sr-only">
                 Search articles
               </label>
@@ -104,18 +104,18 @@ export default async function BlogIndexPage({ searchParams }: PageProps<"/blog">
                 name="q"
                 defaultValue={q}
                 placeholder="Search articles"
-                className="w-full bg-transparent text-[14px] text-white outline-none placeholder:text-white/35"
+                className="w-full bg-transparent text-[14px] text-white outline-none placeholder:text-white/55"
               />
             </form>
           </div>
 
           {categories.length > 0 && (
             <nav aria-label="Categories" className="mt-10 flex flex-wrap gap-x-1 gap-y-2 border-b border-white/[0.08]">
-              <Link href="/blog" aria-current={!q ? "page" : undefined} className={`-mb-px border-b px-3 pb-3 pt-1 ${MONO_LABEL} text-[12px] ${!q ? "border-brand text-white" : "border-transparent text-white/45 hover:text-white/80"}`}>
+              <Link href="/blog" aria-current={!q ? "page" : undefined} className={`-mb-px border-b px-3 pb-3 pt-1 ${MONO_LABEL} text-[12px] ${!q ? "border-brand text-white" : "border-transparent text-white/55 hover:text-white/80"}`}>
                 All
               </Link>
               {categories.map((c) => (
-                <Link key={c.id} href={`/blog/category/${c.slug}`} className={`-mb-px border-b border-transparent px-3 pb-3 pt-1 ${MONO_LABEL} text-[12px] text-white/45 hover:text-white/80`}>
+                <Link key={c.id} href={`/blog/category/${c.slug}`} className={`-mb-px border-b border-transparent px-3 pb-3 pt-1 ${MONO_LABEL} text-[12px] text-white/55 hover:text-white/80`}>
                   {c.name}
                 </Link>
               ))}
@@ -157,7 +157,7 @@ export default async function BlogIndexPage({ searchParams }: PageProps<"/blog">
             <PostGrid posts={rest} />
           ) : (
             !featured && (
-              <div className={`border border-dashed border-white/15 p-10 text-center ${MONO_LABEL} text-[12px] text-white/45`}>
+              <div className={`border border-dashed border-white/15 p-10 text-center ${MONO_LABEL} text-[12px] text-white/55`}>
                 {q ? "No articles match your search." : "Articles are on their way."}
               </div>
             )

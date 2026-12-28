@@ -38,6 +38,8 @@ const PreFooterCTA = () => {
               <motion.img
                 src={whiteLogo}
                 alt="OpenPlan"
+                width={32}
+                height={32}
                 className="h-9 w-9 object-contain"
                 initial={{ opacity: 0.55, filter: "brightness(0.75) invert(1)" }}
                 whileInView={{ opacity: 1, filter: "brightness(1) invert(1)" }}
@@ -117,6 +119,8 @@ const PreFooterCTA = () => {
                     <motion.img
                       src={whiteLogo}
                       alt="OpenPlan"
+                      width={32}
+                      height={32}
                       className="h-14 w-14 object-contain"
                       initial={{ opacity: 0.55, filter: "brightness(0.75) invert(1)" }}
                       whileInView={{ opacity: 1, filter: "brightness(1) invert(1)" }}

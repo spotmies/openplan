@@ -95,6 +95,7 @@ const Index = ({ posts = NO_POSTS }: { posts?: HomeBlogPost[] }) => {
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#0A0A0B' }}>
       <Navigation />
+      <main>
       {/* Hero → panel that opens over the pinned hero background: "How to get started" comes second */}
       <PanelReveal
         background={
@@ -123,6 +124,7 @@ const Index = ({ posts = NO_POSTS }: { posts?: HomeBlogPost[] }) => {
         <BlogSection posts={posts} />
       </PanelClip>
       <PreFooterCTA />
+      </main>
       <Footer />
     </div>
   );

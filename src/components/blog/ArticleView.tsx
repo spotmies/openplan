@@ -51,7 +51,7 @@ export default function ArticleView({ post, related, preview = false }: { post: 
 
       <article>
         <header className={`${FRAME} ${PAD} pt-28 md:pt-36`}>
-          <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-1.5 ${MONO_LABEL} text-white/45`}>
+          <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-1.5 ${MONO_LABEL} text-white/55`}>
             <Link href="/blog" className="hover:text-white">
               Blog
             </Link>
@@ -71,7 +71,7 @@ export default function ArticleView({ post, related, preview = false }: { post: 
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 border-y border-white/[0.08] py-5">
               <Bylines authors={post.authors} />
-              <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${MONO_LABEL} text-white/45`}>
+              <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${MONO_LABEL} text-white/55`}>
                 {post.publishedAt && (
                   <span>
                     Published <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
@@ -100,7 +100,7 @@ export default function ArticleView({ post, related, preview = false }: { post: 
                   className="object-cover"
                 />
               </div>
-              {post.cover.caption && <figcaption className="mt-3 text-center text-[13px] text-white/45">{post.cover.caption}</figcaption>}
+              {post.cover.caption && <figcaption className="mt-3 text-center text-[13px] text-white/55">{post.cover.caption}</figcaption>}
             </figure>
           )}
         </header>
@@ -179,7 +179,7 @@ export default function ArticleView({ post, related, preview = false }: { post: 
             {post.toc.length > 2 && (
               <aside className="hidden lg:block">
                 <nav aria-label="On this page" className="sticky top-28">
-                  <p className={`${MONO_LABEL} text-white/45`}>On this page</p>
+                  <p className={`${MONO_LABEL} text-white/55`}>On this page</p>
                   <TocList toc={post.toc} />
                 </nav>
               </aside>
@@ -255,7 +255,7 @@ function AuthorCard({ author }: { author: BlogAuthor }) {
     <div className="flex gap-4 border border-white/[0.1] p-5">
       <Avatar author={author} size={56} />
       <div className="min-w-0">
-        <p className={`${MONO_LABEL} text-white/45`}>Written by</p>
+        <p className={`${MONO_LABEL} text-white/55`}>Written by</p>
         <p className="mt-1 text-[17px] font-medium">
           <Link href={`/blog/author/${author.slug}`} className="hover:text-brand-light">
             {author.name}

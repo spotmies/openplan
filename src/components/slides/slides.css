@@ -6,7 +6,8 @@
   --card: #0d0d0e;
   --ink: #ededed;
   --ink-2: #9b9b9b;
-  --ink-3: #6b6b6b;
+  --ink-3: #808080;
+  --ink-draw: #6b6b6b; /* line drawings only: too faint for text */
   --ink-4: #3d3d3d;
   --line: rgba(255, 255, 255, 0.08);
   --line-2: rgba(255, 255, 255, 0.14);
@@ -147,7 +148,7 @@
 .ops-cta-lede > span { display: block; }
 .ops-cta-lede > span:first-child { color: var(--ink); }
 .ops-stage { position: relative; width: 100%; max-width: 1160px; margin-top: clamp(28px, 3vw, 44px); touch-action: pan-y; user-select: none; }
-.ops-stage svg { display: block; color: var(--ink-3); }
+.ops-stage svg { display: block; color: var(--ink-draw); }
 .ops-floor { stroke: rgba(255, 255, 255, 0.07); }
 .ops-plate { stroke: rgba(255, 255, 255, 0.3); }
 .ops-footprint { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-dasharray: 2 3; }
@@ -316,7 +317,9 @@
 }
 /* Phones and tablets: the map is redrawn as a vertical flow (SystemSlide renders it). */
 @media (max-width: 900px) {
-  .ops-plan[data-vertical] { box-sizing: border-box; width: 100%; max-width: calc(440px + 2 * var(--pad)); padding-inline: var(--pad); }
+  /* the phone map is drawn once the code runs: hold its place from the start */
+  .ops-plan svg { width: 100%; height: auto; aspect-ratio: 380 / 864; }
+  .ops-plan { box-sizing: border-box; width: 100%; max-width: calc(440px + 2 * var(--pad)); padding-inline: var(--pad); }
   .ops-plan[data-vertical] .ops-name { font-size: 13.5px; }
   .ops-plan[data-vertical] .ops-head { font-size: 11px; }
   /* the card runs edge to edge inside the rails so the map gets the full width */
@@ -432,7 +435,7 @@
   width: 9px;
   height: 9px;
   padding: 0;
-  border: 1px solid var(--ink-3);
+  border: 1px solid var(--ink-draw);
   border-radius: 50%;
   background: var(--bg);
   cursor: pointer;
@@ -466,7 +469,7 @@
 }
 
 /* Hairline figure parts */
-.ops-msvg { color: var(--ink-3); }
+.ops-msvg { color: var(--ink-draw); }
 .ops-mpart { transition: stroke 0.25s, color 0.25s; }
 .ops-lit { color: var(--iso-hot); }
 .ops-grain { stroke-opacity: 0.45; }

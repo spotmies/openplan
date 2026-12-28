@@ -146,7 +146,7 @@ function EcoList({ t, compact }: { t: number; compact?: boolean }) {
         ))}
       </div>
       <div className="flex items-center gap-2">
-        <span className="flex h-8 w-[230px] items-center gap-2 rounded-lg border border-[#26262c] bg-[#111114] px-2.5 text-[12px] text-[#6b6b76]">
+        <span className="flex h-8 w-[230px] items-center gap-2 rounded-lg border border-[#26262c] bg-[#111114] px-2.5 text-[12px] text-[#85858f]">
           <Search size={13} /> Search ECO number, title…
         </span>
         {!compact && (
@@ -169,7 +169,7 @@ function EcoList({ t, compact }: { t: number; compact?: boolean }) {
         )}
       </div>
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[#1e1e24] bg-[#0d0d10]">
-        <div className="grid h-[34px] shrink-0 items-center gap-2 border-b border-[#1e1e24] px-4 text-[10px] font-semibold uppercase tracking-wide text-[#6b6b76]" style={{ gridTemplateColumns: cols }}>
+        <div className="grid h-[34px] shrink-0 items-center gap-2 border-b border-[#1e1e24] px-4 text-[10px] font-semibold uppercase tracking-wide text-[#85858f]" style={{ gridTemplateColumns: cols }}>
           <span>ECO</span>
           <span>Title</span>
           {compact ? (
@@ -241,13 +241,13 @@ function Stepper({ steps, doneCount, current }: { steps: { label: string; sub?: 
           <div key={s.label} className="flex min-w-0 flex-1 items-start last:flex-none">
             <div className="flex w-[84px] shrink-0 flex-col items-center text-center">
               <span
-                className={`grid place-items-center rounded-full border transition-all duration-500 ${isCur ? "h-9 w-9" : "h-8 w-8"} ${done ? "border-[#22c55e] bg-[#22c55e] text-[#05140b]" : "border-[#33333b] bg-transparent text-[#6b6b76]"}`}
+                className={`grid place-items-center rounded-full border transition-all duration-500 ${isCur ? "h-9 w-9" : "h-8 w-8"} ${done ? "border-[#22c55e] bg-[#22c55e] text-[#05140b]" : "border-[#33333b] bg-transparent text-[#85858f]"}`}
                 style={isCur ? { boxShadow: "0 0 0 5px rgba(34,197,94,0.15)" } : undefined}
               >
                 {done ? <Check size={15} strokeWidth={3} /> : <Icon size={14} />}
               </span>
               <span className={`mt-1.5 text-[11px] font-medium leading-tight ${isCur ? "text-[#4ade80]" : done ? "text-[#fff]" : "text-[#8b8b93]"}`}>{s.label}</span>
-              {s.sub && <span className="text-[9.5px] text-[#6b6b76]">{s.sub}</span>}
+              {s.sub && <span className="text-[9.5px] text-[#85858f]">{s.sub}</span>}
             </div>
             {i < steps.length - 1 && (
               <span className="relative mt-4 h-[2px] min-w-0 flex-1 overflow-hidden bg-[#26262c]">
@@ -277,7 +277,7 @@ function EcoDetail({ t, compact }: { t: number; compact?: boolean }) {
   return (
     <div className={`min-h-0 flex-1 overflow-hidden ${NO_SCROLLBAR}`}>
       <div className="flex flex-col gap-3 px-5 pb-6 pt-3" style={{ transform: `translateY(${-scroll}px)` }}>
-        <p className="m-0 flex items-center gap-1.5 text-[12px] text-[#6b6b76]">
+        <p className="m-0 flex items-center gap-1.5 text-[12px] text-[#85858f]">
           Eng. Changes <ChevronRight size={12} /> <span className="font-medium text-[#e8e8ea]">{e.id}</span>
         </p>
 
@@ -293,7 +293,7 @@ function EcoDetail({ t, compact }: { t: number; compact?: boolean }) {
               {!compact && <Badge cls={PRIORITY_STYLE.Medium}>Class II</Badge>}
             </div>
             {!compact && (
-              <span className={`flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[12px] font-medium transition-colors duration-500 ${approved ? "bg-[#fff] text-[#0a0a0d]" : "border border-[#26262c] bg-[#111114] text-[#6b6b76]"}`}>
+              <span className={`flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[12px] font-medium transition-colors duration-500 ${approved ? "bg-[#fff] text-[#0a0a0d]" : "border border-[#26262c] bg-[#111114] text-[#85858f]"}`}>
                 <GitBranch size={13} /> Generate ECN
               </span>
             )}
@@ -309,7 +309,7 @@ function EcoDetail({ t, compact }: { t: number; compact?: boolean }) {
               ["ECO revision", "B → C"],
             ].map(([k, v]) => (
               <div key={k}>
-                <p className="m-0 text-[9.5px] font-semibold uppercase tracking-wide text-[#6b6b76]">{k}</p>
+                <p className="m-0 text-[9.5px] font-semibold uppercase tracking-wide text-[#85858f]">{k}</p>
                 <p className="m-0 mt-0.5 text-[13px] font-medium text-[#fff]">{v}</p>
               </div>
             ))}
@@ -321,7 +321,7 @@ function EcoDetail({ t, compact }: { t: number; compact?: boolean }) {
           <div className="mb-4 flex items-center justify-between">
             <p className="m-0 text-[14px] font-semibold text-[#fff]">Change Lifecycle</p>
             {!compact && (
-              <p className="m-0 flex items-center gap-1.5 text-[11px] text-[#6b6b76]">
+              <p className="m-0 flex items-center gap-1.5 text-[11px] text-[#85858f]">
                 <Info size={12} /> Approval authorizes release · release ≠ start of work
               </p>
             )}
@@ -345,14 +345,14 @@ function EcoDetail({ t, compact }: { t: number; compact?: boolean }) {
               <div className="flex items-start justify-between gap-3 px-4 py-3">
                 <div>
                   <p className="m-0 text-[14px] font-semibold text-[#fff]">Version Diff — Rev B vs Rev C</p>
-                  <p className="m-0 mt-0.5 text-[11px] text-[#6b6b76]">Field-level change set · {DIFF.length} parameters</p>
+                  <p className="m-0 mt-0.5 text-[11px] text-[#85858f]">Field-level change set · {DIFF.length} parameters</p>
                 </div>
                 <p className="m-0 flex gap-3 text-[11px]">
                   <span className="text-[#f07272]">● Rev B (current)</span>
                   <span className="text-[#4ade80]">● Rev C (proposed)</span>
                 </p>
               </div>
-              <div className="grid grid-cols-[120px_1fr_1fr] border-y border-[#1e1e24] px-4 py-2 text-[10px] font-semibold uppercase tracking-wide text-[#6b6b76]">
+              <div className="grid grid-cols-[120px_1fr_1fr] border-y border-[#1e1e24] px-4 py-2 text-[10px] font-semibold uppercase tracking-wide text-[#85858f]">
                 <span>Parameter</span>
                 <span>Rev B</span>
                 <span>Rev C</span>
@@ -370,7 +370,7 @@ function EcoDetail({ t, compact }: { t: number; compact?: boolean }) {
                 <p className="m-0 flex items-center gap-2 text-[14px] font-semibold text-[#fff]">
                   <History size={15} /> Activity
                 </p>
-                <p className="m-0 text-[11px] text-[#6b6b76]">Append-only · ISO 9001 audit</p>
+                <p className="m-0 text-[11px] text-[#85858f]">Append-only · ISO 9001 audit</p>
               </div>
               <AnimatePresence initial={false}>
                 {activity.map((a) => (

@@ -87,7 +87,7 @@ const FAQ = () => {
               </BlurReveal>
               <h2 className="mt-7 text-balance text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.04em]">
                 <BlurWords text="Questions," delay={0.05} />{" "}
-                <span className="block text-neutral-400">
+                <span className="block text-neutral-500">
                   <BlurWords text="answered." delay={0.18} />
                 </span>
               </h2>
@@ -138,7 +138,7 @@ const FAQ = () => {
                           onClick={() => setOpen(on ? -1 : i)}
                           className="flex w-full items-start gap-4 py-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/40 sm:gap-6 sm:py-7"
                         >
-                          <span className={`mt-[7px] font-mono text-[11.5px] tracking-[0.1em] transition-colors duration-300 ${on ? "text-brand" : "text-neutral-400"}`}>
+                          <span className={`mt-[7px] font-mono text-[11.5px] tracking-[0.1em] transition-colors duration-300 ${on ? "text-brand" : "text-neutral-500"}`}>
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           <span className="flex-1 text-[clamp(1.1rem,1.5vw,1.35rem)] font-medium leading-[1.3] tracking-[-0.02em]">{f.q}</span>

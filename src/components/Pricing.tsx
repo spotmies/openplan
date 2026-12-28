@@ -26,7 +26,7 @@ const Pricing = () => {
               </BlurReveal>
               <h2 className="mt-7 text-balance text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.04em]">
                 <BlurWords text="Start free." delay={0.05} />{" "}
-                <span className="block text-neutral-400">
+                <span className="block text-neutral-500">
                   <BlurWords text="Scale with the program." delay={0.18} />
                 </span>
               </h2>
@@ -48,7 +48,7 @@ const Pricing = () => {
           </BlurReveal>
 
           {/* Foot */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-400">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-500">
             <span>Prices in USD · Taxes may apply</span>
             <Link
               href="/pricing#compare"

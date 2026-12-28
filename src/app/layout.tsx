@@ -57,6 +57,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // jump instantly to the top on route changes (Next 16 no longer does this by default).
     <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
+        {/* Without JavaScript nothing scrolls into view, so show what would have faded in. */}
+        <noscript>
+          <style>{`[style*="opacity:0"],.ops-reveal{opacity:1!important;filter:none!important;transform:none!important}`}</style>
+        </noscript>
         <JsonLd data={[organizationLd(), websiteLd()]} />
         <Providers>{children}</Providers>
         {/* Cookie banner; analytics loads only after Accept. */}

@@ -5,6 +5,9 @@ import { useIsMobile } from "@/hooks/use-mobile";
 export type Logo = {
   src: string;
   alt: string;
+  /** The file's own size, so the browser can reserve its space. */
+  width: number;
+  height: number;
   href?: string;
   /** Optional wordmark rendered next to icon-only logos */
   label?: string;
@@ -34,6 +37,8 @@ const LogoItem = memo(function LogoItem({ logo, tone }: { logo: Logo; tone: Tone
       <img
         alt={logo.alt}
         src={logo.src}
+        width={logo.width}
+        height={logo.height}
         loading="lazy"
         draggable={false}
         className={cn(

@@ -9,6 +9,7 @@ import * as Hairline from "@lucasmarkes/hairline/react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BlurReveal, { BlurWords } from "@/components/motion/BlurReveal";
+import Rise from "@/components/motion/Rise";
 import IndustryFigure from "@/components/figures/industry/IndustryFigure";
 import type { IndustryKey } from "@/components/figures/industry/scenes";
 import { useNavigate } from "@/lib/router";
@@ -55,7 +56,7 @@ function Cross({ className, dark = false }: { className: string; dark?: boolean 
 
 function Crumb({ trail, dark = false }: { trail: string[]; dark?: boolean }) {
   return (
-    <p className={`m-0 font-mono text-[12px] uppercase leading-none tracking-[0.1em] sm:text-[13px] ${dark ? "text-white/45" : "text-neutral-500"}`}>
+    <p className={`m-0 font-mono text-[12px] uppercase leading-none tracking-[0.1em] sm:text-[13px] ${dark ? "text-white/55" : "text-neutral-500"}`}>
       <span className={dark ? "text-white" : "text-brand-ink"}>OpenPlan</span>
       {trail.map((t) => (
         <span key={t}>
@@ -76,7 +77,7 @@ function Head({ trail, title, lede, dark = false }: { trail: string[]; title: [s
         </BlurReveal>
         <h2 className="mt-7 text-balance text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.04em]">
           <BlurWords text={title[0]} delay={0.05} />{" "}
-          <span className={`block ${dark ? "text-white/40" : "text-neutral-400"}`}>
+          <span className={`block ${dark ? "text-white/55" : "text-neutral-500"}`}>
             <BlurWords text={title[1]} delay={0.18} />
           </span>
         </h2>
@@ -137,34 +138,30 @@ export default function IndustryPage({ c }: { c: IndustryConfig }) {
             <div className={`${PAD} pb-[clamp(56px,7vw,96px)] pt-[clamp(104px,11vw,148px)]`}>
               <div className="grid items-center gap-x-[clamp(32px,4vw,72px)] gap-y-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
                 <div className="min-w-0">
-                  <BlurReveal>
+                  <Rise>
                     <Crumb trail={["Industries", c.crumb]} />
-                  </BlurReveal>
-                  <BlurReveal delay={0.08}>
+                  </Rise>
+                  <Rise delay={0.08}>
                     <span className="mt-8 inline-flex items-center gap-2 border border-black/[0.1] px-3 py-2 font-mono text-[11px] uppercase leading-none tracking-[0.1em] text-neutral-600">
                       <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
                       {c.badge}
                     </span>
-                  </BlurReveal>
+                  </Rise>
                   <h1 className="mt-6 text-balance text-[clamp(2.4rem,5.4vw,4.6rem)] font-medium leading-[1.0] tracking-[-0.045em]">
-                    <BlurWords text={c.title[0]} delay={0.1} />{" "}
-                    <span className="block text-neutral-400">
-                      <BlurWords text={c.title[1]} delay={0.24} />
-                    </span>
+                    {c.title[0]}{" "}
+                    <span className="block text-neutral-500">{c.title[1]}</span>
                   </h1>
-                  <BlurReveal delay={0.3}>
-                    <p className="mt-7 max-w-[46ch] text-pretty text-[16px] leading-[1.6] text-neutral-600 sm:text-[18px]">{c.lede}</p>
-                  </BlurReveal>
-                  <BlurReveal delay={0.38}>
+                  <p className="mt-7 max-w-[46ch] text-pretty text-[16px] leading-[1.6] text-neutral-600 sm:text-[18px]">{c.lede}</p>
+                  <Rise delay={0.16}>
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                       <CtaButton solid onClick={() => navigate("/waitlist")}>
                         Join the waitlist
                       </CtaButton>
                       <CtaButton onClick={() => navigate("/contact")}>Talk to us</CtaButton>
                     </div>
-                  </BlurReveal>
+                  </Rise>
                 </div>
-                <BlurReveal delay={0.2} y={24} blur={12} className="min-w-0">
+                <Rise delay={0.2} className="min-w-0">
                   <div className="relative">
                     <Cross className="-left-[5px] -top-[5px]" />
                     <Cross className="-right-[5px] -top-[5px]" />
@@ -172,7 +169,7 @@ export default function IndustryPage({ c }: { c: IndustryConfig }) {
                     <Cross className="-bottom-[5px] -right-[5px]" />
                     <IndustryFigure industry={c.figure.key} title={c.figure.title} />
                   </div>
-                </BlurReveal>
+                </Rise>
               </div>
 
               {/* platform facts sheet */}
@@ -213,7 +210,7 @@ export default function IndustryPage({ c }: { c: IndustryConfig }) {
                       } ${i > 0 ? "lg:border-l" : ""}`}
                     >
                       <HoverRule />
-                      <div className="flex items-baseline justify-between font-mono text-[11.5px] uppercase leading-none tracking-[0.1em] text-white/35">
+                      <div className="flex items-baseline justify-between font-mono text-[11.5px] uppercase leading-none tracking-[0.1em] text-white/55">
                         <span>{pad2(i)}</span>
                         <span>{it.statLabel}</span>
                       </div>
@@ -248,14 +245,14 @@ export default function IndustryPage({ c }: { c: IndustryConfig }) {
                       >
                         <HoverRule />
                         <div className="hl-plate border-b border-black/[0.06] px-[clamp(12px,2vw,28px)] pt-4">
-                          <div className="flex items-center justify-between font-mono text-[10.5px] uppercase leading-none tracking-[0.1em] text-neutral-400">
+                          <div className="flex items-center justify-between font-mono text-[10.5px] uppercase leading-none tracking-[0.1em] text-neutral-500">
                             <span>Fig. {pad2(i)}</span>
                             <span>{it.caption}</span>
                           </div>
                           <Fig play theme="auto" intensity={0.6} label={it.caption} className="mx-auto max-w-[340px]" />
                         </div>
                         <div className="flex flex-1 flex-col px-[clamp(20px,2.4vw,36px)] pb-9 pt-7">
-                          <span className="font-mono text-[11.5px] uppercase leading-none tracking-[0.1em] text-neutral-400">{pad2(i)}</span>
+                          <span className="font-mono text-[11.5px] uppercase leading-none tracking-[0.1em] text-neutral-500">{pad2(i)}</span>
                           <h3 className="mt-5 text-[clamp(1.2rem,1.5vw,1.45rem)] font-medium leading-[1.2] tracking-[-0.025em]">{it.title}</h3>
                           <p className="m-0 mt-3 text-pretty text-[15px] leading-[1.6] text-neutral-600">{it.description}</p>
                         </div>
@@ -280,7 +277,7 @@ export default function IndustryPage({ c }: { c: IndustryConfig }) {
                   <BlurReveal key={it.title} delay={0.06 * i} y={16} blur={10}>
                     <article className="group relative grid gap-x-[clamp(24px,4vw,64px)] gap-y-6 border-b border-white/[0.1] py-[clamp(28px,3.4vw,44px)] transition-colors duration-500 ease-out hover:bg-white/[0.02] lg:grid-cols-[72px_minmax(0,1fr)_minmax(0,auto)] lg:px-4">
                       <HoverRule />
-                      <span className="font-mono text-[11.5px] uppercase leading-none tracking-[0.1em] text-white/35 lg:pt-2">{pad2(i)}</span>
+                      <span className="font-mono text-[11.5px] uppercase leading-none tracking-[0.1em] text-white/55 lg:pt-2">{pad2(i)}</span>
                       <div className="min-w-0">
                         <h3 className="m-0 text-[clamp(1.35rem,2vw,1.9rem)] font-medium leading-[1.15] tracking-[-0.03em]">{it.title}</h3>
                         <p className="m-0 mt-3 max-w-[56ch] text-pretty text-[15px] leading-[1.6] text-white/55">{it.description}</p>
@@ -291,7 +288,7 @@ export default function IndustryPage({ c }: { c: IndustryConfig }) {
                             <dd className="m-0 font-mono text-[clamp(1.4rem,2vw,1.8rem)] leading-none tracking-[-0.02em] text-white transition-colors duration-500 group-hover:text-brand-light">
                               {m.value}
                             </dd>
-                            <dt className="mt-2.5 font-mono text-[10.5px] uppercase leading-[1.35] tracking-[0.1em] text-white/40">{m.label}</dt>
+                            <dt className="mt-2.5 font-mono text-[10.5px] uppercase leading-[1.35] tracking-[0.1em] text-white/55">{m.label}</dt>
                           </div>
                         ))}
                       </dl>
@@ -316,7 +313,7 @@ export default function IndustryPage({ c }: { c: IndustryConfig }) {
                   <div>
                     <Crumb trail={[c.crumb, "Get started"]} />
                     <h2 className="mt-7 text-balance text-[clamp(2rem,4vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.04em]">
-                      {c.cta.title[0]} <span className="block text-neutral-400">{c.cta.title[1]}</span>
+                      {c.cta.title[0]} <span className="block text-neutral-500">{c.cta.title[1]}</span>
                     </h2>
                     <p className="m-0 mt-6 max-w-[48ch] text-pretty text-[16px] leading-[1.6] text-neutral-600 sm:text-[17px]">{c.cta.lede}</p>
                   </div>

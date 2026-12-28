@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { absoluteUrl } from "@/lib/blog/config";
-import { breadcrumbLd } from "@/lib/blog/jsonld";
+import { breadcrumbLd, webPageLd } from "@/lib/blog/jsonld";
 import { Crumb, CtaLink, FRAME, PAD } from "./kit";
 
 interface Props {
@@ -25,15 +24,7 @@ export default function PageShell({ path, name, section, title, description, led
     <div className="flex min-h-screen flex-col bg-white text-brand-ink">
       <JsonLd
         data={[
-          {
-            "@type": "WebPage",
-            "@id": absoluteUrl(`${path}#webpage`),
-            url: absoluteUrl(path),
-            name: title,
-            description,
-            isPartOf: { "@id": absoluteUrl("/#website") },
-            about: { "@id": absoluteUrl("/#software") },
-          },
+          webPageLd({ path, title, description }),
           breadcrumbLd([
             { name: "Home", path: "/" },
             { name, path },

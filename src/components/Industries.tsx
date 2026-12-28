@@ -69,7 +69,7 @@ const Industries = () => {
               </BlurReveal>
               <h2 className="mt-7 text-balance text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.04em]">
                 <BlurWords text="Built for" delay={0.05} />{" "}
-                <span className="block text-neutral-400">
+                <span className="block text-neutral-500">
                   <BlurWords text="hardware teams." delay={0.18} />
                 </span>
               </h2>
@@ -103,7 +103,7 @@ const Industries = () => {
                       className="pointer-events-none absolute inset-x-0 top-[-1px] h-[2px] origin-left scale-x-0 bg-brand transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
                     />
                     <div className="flex flex-1 flex-col px-[clamp(20px,2.4vw,36px)] pb-9 pt-[clamp(28px,3vw,40px)]">
-                      <div className="flex items-center justify-between font-mono text-[11.5px] uppercase leading-none tracking-[0.1em] text-neutral-400">
+                      <div className="flex items-center justify-between font-mono text-[11.5px] uppercase leading-none tracking-[0.1em] text-neutral-500">
                         <span>{String(i + 1).padStart(2, "0")}</span>
                         <span className="flex h-11 w-11 items-center justify-center border border-black/[0.1] text-brand-ink transition-colors duration-500 ease-out group-hover:border-brand group-hover:bg-brand group-hover:text-white">
                           <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
@@ -123,7 +123,7 @@ const Industries = () => {
           </BlurReveal>
 
           {/* Foot */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-400">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-500">
             <span>Don&apos;t see your industry?</span>
             <button
               type="button"

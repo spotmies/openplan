@@ -81,7 +81,7 @@ const AsciiHero = ({ background = true }: { background?: boolean }) => {
         >
           {BP ? (
             <>
-              Built for hardware teams <span className="text-white/45">that ship real products.</span>
+              Built for hardware teams <span className="text-white/55">that ship real products.</span>
             </>
           ) : (
             "Built for hardware teams that ship real products."

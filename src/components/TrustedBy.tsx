@@ -5,12 +5,12 @@
 import LogoMarquee, { type Logo } from "@/components/LogoMarquee";
 
 const logos: Logo[] = [
-  { src: "/company-logos/marquee/safeguardair.png", alt: "SafeGuard Air" },
-  { src: "/company-logos/marquee/vitalscarepro.png", alt: "Vitals Care Pro" },
-  { src: "/company-logos/marquee/nrtech.png", alt: "NR Techcreatz" },
-  { src: "/company-logos/marquee/dreambot.png", alt: "Dreambot" },
-  { src: "/company-logos/marquee/everypin.png", alt: "Everypin" },
-  { src: "/company-logos/marquee/spotmies.png", alt: "Spotmies" },
+  { src: "/company-logos/marquee/safeguardair.png", alt: "SafeGuard Air", width: 471, height: 96 },
+  { src: "/company-logos/marquee/vitalscarepro.png", alt: "Vitals Care Pro", width: 264, height: 96 },
+  { src: "/company-logos/marquee/nrtech.png", alt: "NR Techcreatz", width: 462, height: 96 },
+  { src: "/company-logos/marquee/dreambot.png", alt: "Dreambot", width: 613, height: 96 },
+  { src: "/company-logos/marquee/everypin.png", alt: "Everypin", width: 403, height: 96 },
+  { src: "/company-logos/marquee/spotmies.png", alt: "Spotmies", width: 444, height: 96 },
 ];
 
 export default function TrustedBy() {
@@ -28,7 +28,7 @@ export default function TrustedBy() {
       <div className="mx-auto w-[min(1600px,calc(100%-2*clamp(12px,2.4vw,36px)))] relative border-b border-white/[0.08] px-[clamp(16px,4vw,72px)] pb-10 pt-12 md:pb-14 md:pt-16">
         <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-px w-px bg-gradient-to-b from-white/0 to-white/[0.08] to-[160px]" />
         <span aria-hidden className="pointer-events-none absolute inset-y-0 -right-px w-px bg-gradient-to-b from-white/0 to-white/[0.08] to-[160px]" />
-        <p className="text-center font-mono text-[11px] uppercase tracking-[0.14em] text-white/45 sm:text-[12px]">
+        <p className="text-center font-mono text-[11px] uppercase tracking-[0.14em] text-white/55 sm:text-[12px]">
           Trusted by teams at
         </p>
         <LogoMarquee logos={logos} tone="dark" className="mt-5 max-w-none md:mt-7" />

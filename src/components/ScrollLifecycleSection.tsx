@@ -154,7 +154,7 @@ const ScrollLifecycleSection = () => {
         <div className="sticky top-[64px] z-30 border-b border-black/[0.06] bg-white/90 px-4 pb-3 pt-3 backdrop-blur-xl">
           <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em]">
             <span className="text-neutral-400">
-              <span className="text-brand">{String(current + 1).padStart(2, "0")}</span> / {String(stages.length).padStart(2, "0")}
+              <span className="text-brand-light">{String(current + 1).padStart(2, "0")}</span> / {String(stages.length).padStart(2, "0")}
             </span>
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -214,7 +214,8 @@ const ScrollLifecycleSection = () => {
                 </h3>
 
                 <BlurReveal y={24} blur={14} delay={0.05}>
-                  <div className="relative overflow-hidden rounded-[8px] border border-white/[0.1] bg-[#0c0c0d] shadow-[0_24px_60px_-34px_rgba(0,0,0,0.7)]">
+                  {/* a self-playing picture of the product with sample data; the text around it says what it shows */}
+                  <div aria-hidden className="relative overflow-hidden rounded-[8px] border border-white/[0.1] bg-[#0c0c0d] shadow-[0_24px_60px_-34px_rgba(0,0,0,0.7)]">
                     {isDesktop === false && Math.abs(current - i) <= 1 ? (
                       <s.screen active={reached && current === i} step={null} compact />
                     ) : (

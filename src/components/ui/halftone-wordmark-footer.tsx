@@ -168,6 +168,8 @@ const HWF_CSS = `
 .hwf-brand .hwf-cta:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
 .hwf-col h3 { margin: 0; font: inherit; opacity: .4; font-weight: 500; }
 .hwf-col ul { list-style: none; margin: 0; padding: 0; }
+.hwf-col li { display: flex; }
+.hwf-col li a { display: inline-block; padding: 3px 0; } /* 24px tall: easy to tap */
 .hwf-col a, .hwf-up {
   color: inherit; text-decoration: none; opacity: .78; background: none; border: 0; padding: 0;
   font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;

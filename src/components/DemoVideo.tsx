@@ -685,12 +685,12 @@ const DemoVideo = () => {
             <h2 className="sr-only">Why OpenPlan exists ?</h2>
             {/* Title split around the video: "Why Open" [video] "Plan exists ?" */}
             <motion.div
-              aria-hidden
               style={{ x: rowX }}
               className="flex items-center justify-center whitespace-nowrap font-sans font-medium tracking-[-0.045em] leading-none text-white text-[clamp(1.4rem,6.4vw,2.5rem)] md:text-[clamp(3rem,6.5vw,5.5rem)]"
             >
               <motion.div
                 ref={leftTextRef}
+                aria-hidden
                 style={{ opacity: textOpacity }}
                 className="flex shrink-0 gap-[0.28em]"
               >
@@ -706,6 +706,7 @@ const DemoVideo = () => {
 
               <motion.div
                 ref={rightTextRef}
+                aria-hidden
                 style={{ opacity: textOpacity }}
                 className="flex shrink-0 gap-[0.28em]"
               >

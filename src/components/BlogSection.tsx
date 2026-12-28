@@ -49,7 +49,7 @@ const BlogSection = ({ posts }: { posts: HomeBlogPost[] }) => {
               </BlurReveal>
               <h2 className="mt-7 text-balance text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.04em]">
                 <BlurWords text="Fresh ideas for" delay={0.05} />{" "}
-                <span className="block text-neutral-400">
+                <span className="block text-neutral-500">
                   <BlurWords text="modern hardware teams." delay={0.18} />
                 </span>
               </h2>
@@ -103,7 +103,7 @@ const BlogSection = ({ posts }: { posts: HomeBlogPost[] }) => {
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col px-[clamp(20px,2.4vw,36px)] pb-9 pt-6">
-                    <div className="flex items-center justify-between font-mono text-[11.5px] uppercase leading-none tracking-[0.1em] text-neutral-400">
+                    <div className="flex items-center justify-between font-mono text-[11.5px] uppercase leading-none tracking-[0.1em] text-neutral-500">
                       <span>
                         {String(i + 1).padStart(2, "0")} <span className="text-brand-ink">{post.category ?? "Article"}</span>
                       </span>
