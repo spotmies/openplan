@@ -70,7 +70,7 @@ export function AssistantShell({ compact, bare, children }: { compact?: boolean;
             <OpenPlanLogo className="h-4 w-4" />
           </div>
           {SIDEBAR_ICONS.map((Icon, i) => (
-            <div key={i} className={`flex h-10 w-10 items-center justify-center rounded-xl ${i === 1 ? "bg-[#f2f2f2] text-[#0a0a0d]" : "text-[#6b6b76]"}`}>
+            <div key={i} className={`flex h-10 w-10 items-center justify-center rounded-xl ${i === 1 ? "bg-[#f2f2f2] text-[#0a0a0d]" : "text-[#85858f]"}`}>
               <Icon size={18} />
             </div>
           ))}
@@ -84,9 +84,9 @@ export function AssistantShell({ compact, bare, children }: { compact?: boolean;
         <div className="flex h-[56px] shrink-0 items-center justify-between border-b border-[#1c1c22] px-6">
           <div className="flex items-baseline gap-2">
             <span className="text-[15px] font-semibold text-[#fff]">Assistant</span>
-            <span className="text-[10px] font-semibold tracking-wide text-[#6b6b76]">(BETA)</span>
+            <span className="text-[10px] font-semibold tracking-wide text-[#85858f]">(BETA)</span>
           </div>
-          <div className="flex items-center gap-1 text-[#6b6b76]">
+          <div className="flex items-center gap-1 text-[#85858f]">
             {[Puzzle, Users, Moon, Bell].map((Icon, i) => (
               <div key={i} className="flex h-9 w-9 items-center justify-center rounded-full">
                 <Icon size={17} />
@@ -134,7 +134,7 @@ export function InputPill({ value, compact, sending }: { value: string; compact?
         </p>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full text-[#6b6b76]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full text-[#85858f]">
               <Paperclip size={16} />
             </span>
             <span className="flex h-8 items-center gap-1.5 rounded-full border border-[#26262c] bg-[#1a1a1f] pl-3 pr-2.5 text-[13px] text-[#a8a8ae]">
@@ -144,7 +144,7 @@ export function InputPill({ value, compact, sending }: { value: string; compact?
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full text-[#6b6b76]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full text-[#85858f]">
               <Mic size={16} />
             </span>
             <span className="relative h-9 w-9 overflow-hidden rounded-full bg-[#3a3a42]">
@@ -512,7 +512,7 @@ function Verification({ v }: { v: ReqLeaf["verification"] }) {
       </span>
     );
   return (
-    <span className="inline-flex items-center gap-1 text-[9.5px] text-[#6b6b76]">
+    <span className="inline-flex items-center gap-1 text-[9.5px] text-[#85858f]">
       <Circle size={11} /> Not Verified
     </span>
   );
@@ -527,7 +527,7 @@ function LeafCard({ leaf }: { leaf: ReqLeaf }) {
         >
           {leaf.type}
         </span>
-        <span className="whitespace-nowrap text-[9px] text-[#6b6b76]">{leaf.id}</span>
+        <span className="whitespace-nowrap text-[9px] text-[#85858f]">{leaf.id}</span>
       </div>
       <p className="m-0 whitespace-nowrap text-[11px] font-medium leading-snug text-[#e8e8ea]">{leaf.label}</p>
       <div className="flex items-center gap-2 border-t border-[#1e1e24] pt-1.5">
@@ -682,7 +682,7 @@ export function KanbanBoard({ count, done }: { count: number; done: boolean }) {
             >
               <div className="flex items-center justify-between px-0.5">
                 <p className="m-0 text-[11px] font-semibold uppercase tracking-wide text-[#8b8b93]">{col.title}</p>
-                <span className="text-[9.5px] text-[#6b6b76]">{col.cards.length}</span>
+                <span className="text-[9.5px] text-[#85858f]">{col.cards.length}</span>
               </div>
               <div className="flex flex-col gap-2">
                 {col.cards.map((card, cj) => {
@@ -695,7 +695,7 @@ export function KanbanBoard({ count, done }: { count: number; done: boolean }) {
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex min-w-0 items-center gap-2">
                             <Circle size={15} className="shrink-0 text-[#4a4a52]" />
-                            <span className="whitespace-nowrap text-[9px] text-[#6b6b76]">{card.id}</span>
+                            <span className="whitespace-nowrap text-[9px] text-[#85858f]">{card.id}</span>
                           </div>
                           <span className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-medium ${TAG[card.tag] ?? TAG.Ops}`}>{card.tag}</span>
                         </div>
@@ -703,7 +703,7 @@ export function KanbanBoard({ count, done }: { count: number; done: boolean }) {
                         <div className="flex items-center justify-between gap-2 border-t border-[#1e1e24] pt-1">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={AVATARS[card.assignee]} alt="" className="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-[#26262c]" />
-                          <span className="whitespace-nowrap text-[9.5px] text-[#6b6b76]">{card.date}</span>
+                          <span className="whitespace-nowrap text-[9.5px] text-[#85858f]">{card.date}</span>
                         </div>
                       </div>
                     </motion.div>
@@ -753,7 +753,7 @@ export function BomCards({ start, revealed, cols }: { start: number; revealed: n
           const s = [take(it.name.length), take(it.partNumber.length), take(it.qty.length), take(it.unitPrice.length), take(it.manufacturer.length), take(it.leadTime.length)];
           const field = (label: string, text: string, at: number) => (
             <div className="min-w-0">
-              <p className="m-0 text-[9.5px] uppercase tracking-wide text-[#6b6b76]">{label}</p>
+              <p className="m-0 text-[9.5px] uppercase tracking-wide text-[#85858f]">{label}</p>
               <p className="m-0 truncate text-[11.5px] text-[#e8e8ea]">
                 <Typed text={text} start={at} revealed={revealed} />
               </p>
@@ -782,7 +782,7 @@ export function BomCards({ start, revealed, cols }: { start: number; revealed: n
                   <p className="m-0 min-h-[17px] text-[12.5px] font-medium leading-snug text-[#fff]">
                     <Typed text={it.name} start={s[0]} revealed={revealed} />
                   </p>
-                  <p className="m-0 mt-0.5 min-h-[15px] text-[10.5px] text-[#6b6b76]">
+                  <p className="m-0 mt-0.5 min-h-[15px] text-[10.5px] text-[#85858f]">
                     <Typed text={it.partNumber} start={s[1]} revealed={revealed} />
                   </p>
                 </div>
@@ -827,7 +827,7 @@ export function AppSidebar({ active }: { active: number }) {
         <OpenPlanLogo className="h-4 w-4" />
       </div>
       {SIDEBAR_ICONS.map((Icon, i) => (
-        <div key={i} className={`flex h-9 w-9 items-center justify-center rounded-lg ${i === active ? "bg-[#1f1f25] text-[#fff]" : "text-[#6b6b76]"}`}>
+        <div key={i} className={`flex h-9 w-9 items-center justify-center rounded-lg ${i === active ? "bg-[#1f1f25] text-[#fff]" : "text-[#85858f]"}`}>
           <Icon size={17} />
         </div>
       ))}
@@ -853,12 +853,12 @@ export function WorkspaceShell({ tab, compact, action, bare, children }: { tab: 
         <div className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-[#1c1c22] px-5">
           <div className="flex min-w-0 items-center gap-1.5">
             <span className="truncate text-[16px] font-semibold text-[#fff]">Autonomous Rover</span>
-            <ChevronDown size={14} className="shrink-0 text-[#6b6b76]" />
+            <ChevronDown size={14} className="shrink-0 text-[#85858f]" />
           </div>
           <div className="flex shrink-0 items-center gap-1.5 text-[#a8a8ae]">
             {!compact && (
               <span className="mr-1 flex h-8 items-center gap-1.5 rounded-lg border border-[#26262c] bg-[#111114] px-3 text-[12.5px] text-[#c8c8cc]">
-                <Sparkles size={13} /> Ask <span className="text-[9.5px] text-[#6b6b76]">(BETA)</span>
+                <Sparkles size={13} /> Ask <span className="text-[9.5px] text-[#85858f]">(BETA)</span>
               </span>
             )}
             {(compact ? [Moon, Bell] : [Puzzle, Moon, Bell]).map((Icon, i, all) => (
@@ -920,11 +920,11 @@ export function AiChip({ label, working }: { label: string; working: boolean }) 
 export function StatTile({ label, value, tone = "#e8e8ea", sub }: { label: string; value: ReactNode; tone?: string; sub?: string }) {
   return (
     <div className="min-w-0 rounded-xl border border-[#1e1e24] bg-[#0d0d10] px-3.5 py-2.5">
-      <p className="m-0 text-[10.5px] font-semibold uppercase tracking-wide text-[#6b6b76]">{label}</p>
+      <p className="m-0 text-[10.5px] font-semibold uppercase tracking-wide text-[#85858f]">{label}</p>
       <p className="m-0 mt-1 text-[20px] font-semibold tabular-nums leading-none" style={{ color: tone }}>
         {value}
       </p>
-      {sub && <p className="m-0 mt-1 truncate text-[10.5px] text-[#6b6b76]">{sub}</p>}
+      {sub && <p className="m-0 mt-1 truncate text-[10.5px] text-[#85858f]">{sub}</p>}
     </div>
   );
 }

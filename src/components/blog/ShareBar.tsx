@@ -12,7 +12,7 @@ export default function ShareBar({ url, title }: { url: string; title: string })
   const btn = `inline-flex h-9 items-center gap-2 border border-white/15 px-3 ${MONO_LABEL} text-white/70 transition-colors hover:border-white/40 hover:text-white`;
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className={`${MONO_LABEL} mr-2 text-white/40`}>Share</span>
+      <span className={`${MONO_LABEL} mr-2 text-white/55`}>Share</span>
       <a className={btn} href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`} target="_blank" rel="noopener noreferrer">
         LinkedIn
       </a>

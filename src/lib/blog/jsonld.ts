@@ -26,6 +26,19 @@ export function breadcrumbLd(items: Array<{ name: string; path: string }>) {
   };
 }
 
+/** A marketing page and its place in the site. */
+export function webPageLd({ path, title, description }: { path: string; title: string; description: string }) {
+  return {
+    "@type": "WebPage",
+    "@id": absoluteUrl(`${path}#webpage`),
+    url: absoluteUrl(path),
+    name: title,
+    description,
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@id": absoluteUrl("/#software") },
+  };
+}
+
 export function postUrl(slug: string) {
   return absoluteUrl(`/blog/${slug}`);
 }

@@ -120,7 +120,7 @@ export default function IndustryFigure({
 
   return (
     <figure className={`ind-card relative m-0 border ${dark ? "border-white/[0.1] bg-[#0E0E10]" : "border-black/[0.1] bg-white"}`}>
-      <figcaption className={`flex items-center justify-between border-b px-4 py-3 font-mono text-[11px] uppercase leading-none tracking-[0.1em] sm:px-5 ${dark ? "border-white/[0.08] text-white/50" : "border-black/[0.08] text-neutral-400"}`}>
+      <figcaption className={`flex items-center justify-between border-b px-4 py-3 font-mono text-[11px] uppercase leading-none tracking-[0.1em] sm:px-5 ${dark ? "border-white/[0.08] text-white/50" : "border-black/[0.08] text-neutral-500"}`}>
         <span>{fig}</span>
         <span className={dark ? "text-white" : "text-brand-ink"}>{title}</span>
       </figcaption>
@@ -151,7 +151,7 @@ export default function IndustryFigure({
                 i % 2 === 1 ? (dark ? "border-l border-white/[0.08]" : "border-l border-black/[0.08]") : ""
               } ${i >= 2 ? (dark ? "border-t border-white/[0.08] sm:border-t-0" : "border-t border-black/[0.08] sm:border-t-0") : ""} ${
                 i === 2 ? (dark ? "sm:border-l sm:border-white/[0.08]" : "sm:border-l sm:border-black/[0.08]") : ""
-              } ${on ? (dark ? "text-white" : "text-brand-ink") : dark ? "text-white/40 hover:text-white/70" : "text-neutral-400 hover:text-neutral-600"}`}
+              } ${on ? (dark ? "text-white" : "text-brand-ink") : dark ? "text-white/55 hover:text-white/70" : "text-neutral-500 hover:text-neutral-600"}`}
             >
               <span
                 aria-hidden

@@ -64,7 +64,7 @@ function Price({ plan, period, dark, size = "lg" }: { plan: Plan; period: Period
   const struck = period === "yearly" && plan.price.monthly !== plan.price.yearly ? plan.price.monthly : null;
   return (
     <div>
-      <p className={`m-0 h-4 font-mono text-[11.5px] uppercase tracking-[0.1em] ${dark ? "text-white/45" : "text-neutral-400"}`}>{plan.prefix ?? ""}</p>
+      <p className={`m-0 h-4 font-mono text-[11.5px] uppercase tracking-[0.1em] ${dark ? "text-white/55" : "text-neutral-500"}`}>{plan.prefix ?? ""}</p>
       <div className="mt-2 flex min-h-[64px] flex-wrap items-end gap-x-2.5 gap-y-1">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
@@ -79,9 +79,9 @@ function Price({ plan, period, dark, size = "lg" }: { plan: Plan; period: Period
           </motion.span>
         </AnimatePresence>
         {plan.cadence && <span className={`mb-1 font-mono text-[12px] tracking-[0.02em] ${dark ? "text-white/50" : "text-neutral-500"}`}>{plan.cadence}</span>}
-        {struck && <span className={`mb-1 font-mono text-[12px] line-through ${dark ? "text-white/35" : "text-neutral-400"}`}>{struck}</span>}
+        {struck && <span className={`mb-1 font-mono text-[12px] line-through ${dark ? "text-white/55" : "text-neutral-500"}`}>{struck}</span>}
       </div>
-      <p className={`mb-0 mt-3 min-h-4 font-mono text-[11.5px] tracking-[0.02em] ${dark ? "text-white/45" : "text-neutral-400"}`}>{plan.note[period]}</p>
+      <p className={`mb-0 mt-3 min-h-4 font-mono text-[11.5px] tracking-[0.02em] ${dark ? "text-white/55" : "text-neutral-500"}`}>{plan.note[period]}</p>
     </div>
   );
 }
@@ -118,7 +118,7 @@ function CoverageTip({ tip, label, dark }: { tip: Coverage; label: string; dark:
           aria-label={`What ${label} covers`}
           onClick={() => setOpen((o) => !o)}
           className={`relative top-[3px] inline-flex shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 ${
-            dark ? "text-white/40 hover:text-white" : "text-neutral-400 hover:text-brand-ink"
+            dark ? "text-white/55 hover:text-white" : "text-neutral-500 hover:text-brand-ink"
           }`}
         >
           <CircleHelp className="h-4 w-4" strokeWidth={1.75} />
@@ -129,7 +129,7 @@ function CoverageTip({ tip, label, dark }: { tip: Coverage; label: string; dark:
         sideOffset={8}
         className="rounded-none border border-white/10 bg-[#0A0A0B] px-4 py-3 text-white shadow-[0_16px_40px_-12px_rgba(0,0,0,0.45)]"
       >
-        <p className="m-0 font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/45">Covers about, per month</p>
+        <p className="m-0 font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/55">Covers about, per month</p>
         <ul className="m-0 mt-2.5 list-none space-y-1.5 p-0">
           {tip.map((l) => (
             <li key={l.label} className="flex items-baseline justify-between gap-6 text-[13px]">
@@ -242,7 +242,7 @@ export default function PlanCards({ yearly, detailHref = "/pricing#compare" }: {
 
               <div className={`relative ${CARD_X} pb-8 ${dark ? "pt-[calc(clamp(28px,3vw,40px)+24px)]" : "pt-[clamp(28px,3vw,40px)]"}`}>
                 <div className="flex items-center justify-between gap-3 font-mono text-[11.5px] uppercase leading-none tracking-[0.1em]">
-                  <span className={dark ? "text-white/50" : "text-neutral-400"}>
+                  <span className={dark ? "text-white/50" : "text-neutral-500"}>
                     {String(i + 1).padStart(2, "0")} <span className={dark ? "text-white/90" : "text-brand-ink"}>{plan.name}</span>
                   </span>
                   {dark && (
@@ -264,7 +264,7 @@ export default function PlanCards({ yearly, detailHref = "/pricing#compare" }: {
               </div>
 
               <div className={`relative flex flex-1 flex-col border-t ${CARD_X} pb-9 pt-7 ${dark ? "border-white/10" : "border-black/[0.08]"}`}>
-                <p className={`m-0 font-mono text-[11px] uppercase tracking-[0.12em] ${dark ? "text-white/40" : "text-neutral-400"}`}>
+                <p className={`m-0 font-mono text-[11px] uppercase tracking-[0.12em] ${dark ? "text-white/55" : "text-neutral-500"}`}>
                   What you get
                 </p>
                 <Features items={plan.highlights} dark={dark} />
@@ -284,10 +284,10 @@ export default function PlanCards({ yearly, detailHref = "/pricing#compare" }: {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.035)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:linear-gradient(to_right,black,transparent_70%)]" />
         <div className={`relative ${CARD_X} pb-9 pt-[clamp(28px,3vw,40px)] lg:border-r lg:border-black/[0.08]`}>
           <div className="flex items-center justify-between gap-3 font-mono text-[11.5px] uppercase leading-none tracking-[0.1em]">
-            <span className="text-neutral-400">
+            <span className="text-neutral-500">
               04 <span className="text-brand-ink">{enterprise.name}</span>
             </span>
-            <span className="text-neutral-400">Annual agreement</span>
+            <span className="text-neutral-500">Annual agreement</span>
           </div>
           <p className="mb-0 mt-5 max-w-[34ch] text-[15px] leading-[1.55] text-neutral-600">{enterprise.bestFor}</p>
           <div className="mt-6">
@@ -298,7 +298,7 @@ export default function PlanCards({ yearly, detailHref = "/pricing#compare" }: {
           </div>
         </div>
         <div className={`relative ${CARD_X} pb-9 pt-[clamp(28px,3vw,40px)] max-lg:border-t max-lg:border-black/[0.08]`}>
-          <p className="m-0 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-400">What you get</p>
+          <p className="m-0 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-500">What you get</p>
           <Features items={enterprise.highlights} dark={false} columns={2} />
           <DetailLink href={detailHref} dark={false} label="Compare Enterprise" />
         </div>

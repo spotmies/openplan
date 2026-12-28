@@ -206,8 +206,8 @@ export default function StackSlide() {
               <rect x={-100} y={-100} width={200} height={200} fill="url(#ops-st-glow)" stroke="none" />
               <rect x={-86} y={-86} width={172} height={172} rx={14} className="ops-footprint" vectorEffect="non-scaling-stroke" />
               <g stroke="none" fontFamily="var(--font-mono)" fontSize={7.2} letterSpacing={1.1}>
-                {["SOLIDWORKS", "ONSHAPE", "JIRA", "ARENA"].map((n, i) => (
-                  <text key={n} x={[-92, -30, 16, 46][i]} y={106} className={i === 0 ? "ops-tool ops-tool-a" : "ops-tool"}>
+                {["EXCEL", "SHEETS", "WORD", "PDF"].map((n, i) => (
+                  <text key={n} x={[-92, -44, 10, 52][i]} y={106} className={i === 0 ? "ops-tool ops-tool-a" : "ops-tool"}>
                     {n}
                   </text>
                 ))}

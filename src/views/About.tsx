@@ -18,7 +18,6 @@ import {
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
   CardDescription,
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -67,7 +66,7 @@ const About = () => {
                 <div className="h-9 w-9 sm:h-10 sm:w-10 inline-flex items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <Target className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
-                <CardTitle className="text-sm sm:text-base">Our mission</CardTitle>
+                <h2 className="text-sm font-semibold leading-none tracking-tight sm:text-base">Our mission</h2>
               </CardHeader>
               <CardContent className="pt-0 px-4 pb-4 sm:px-6 sm:pb-6">
                 <CardDescription className="text-xs sm:text-sm">
@@ -83,7 +82,7 @@ const About = () => {
                 <div className="h-9 w-9 sm:h-10 sm:w-10 inline-flex items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <HeartHandshake className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
-                <CardTitle className="text-sm sm:text-base">What we value</CardTitle>
+                <h2 className="text-sm font-semibold leading-none tracking-tight sm:text-base">What we value</h2>
               </CardHeader>
               <CardContent className="pt-0 px-4 pb-4 sm:px-6 sm:pb-6">
                 <CardDescription className="text-xs sm:text-sm">
@@ -98,7 +97,7 @@ const About = () => {
                 <div className="h-9 w-9 sm:h-10 sm:w-10 inline-flex items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <Factory className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
-                <CardTitle className="text-sm sm:text-base">Who we serve</CardTitle>
+                <h2 className="text-sm font-semibold leading-none tracking-tight sm:text-base">Who we serve</h2>
               </CardHeader>
               <CardContent className="pt-0 px-4 pb-4 sm:px-6 sm:pb-6">
                 <CardDescription className="text-xs sm:text-sm">
@@ -112,7 +111,7 @@ const About = () => {
           {/* Our story */}
           {/* NOTE: inner comment endings are escaped as *\/ — remove the backslash when uncommenting
           <div className="mt-16 rounded-xl border border-border/60 bg-card/40 p-4 sm:p-8">
-            <h3 className="text-sm sm:text-base font-semibold">Our story</h3>
+            <h2 className="text-sm sm:text-base font-semibold">Our story</h2>
             <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground">
               OpenPlan was founded by Sekhar Javvadi and Satish, co-founders of{" "}
               {/* <a
@@ -140,9 +139,9 @@ const About = () => {
           <div className="mt-16">
             <div className="flex items-center gap-2">
               <Users2 className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
-              <h3 className="text-sm sm:text-base font-semibold">
+              <h2 className="text-sm sm:text-base font-semibold">
                 Meet the founding team
-              </h3>
+              </h2>
             </div>
             {/* <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
               OpenPlan is built by the founding team behind{" "}
@@ -207,7 +206,7 @@ const About = () => {
           <div className="mt-16">
             {/* <div className="flex items-center gap-2">
               <Building2 className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
-              <h3 className="text-sm sm:text-base font-semibold">About Spotmies</h3>
+              <h2 className="text-sm sm:text-base font-semibold">About Spotmies</h2>
             </div>
             <p className="mt-1 text-xs sm:text-sm text-muted-foreground max-w-2xl">
               The technology company behind OpenPlan's product, engineering,

@@ -312,12 +312,12 @@ const Contact = () => {
           <div className="mt-8 max-w-3xl">
             <p className="text-sm text-muted-foreground mb-3">Looking for quick answers?</p>
             <div className="flex flex-wrap gap-4">
-              <a
-                href="/docs"
+              <Link
+                href="/#faq"
                 className="text-sm text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded px-2 py-1"
               >
-                Docs
-              </a>
+                Frequently asked questions
+              </Link>
             </div>
           </div>
         </section>

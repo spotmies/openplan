@@ -4,16 +4,10 @@ import IndustryPage, { type IndustryConfig } from "./IndustryPage";
 
 const config: IndustryConfig = {
   crumb: "Industrial equipment",
-  badge: "IEC 61508 ready",
+  badge: "For IEC 61508 programs",
   title: ["Industrial machines,", "traced to the shop floor."],
   lede: "Mechanical, controls and software teams plan against one machine, with every part, supplier and safety check traced from design to line.",
   figure: { key: "industrial", title: "Press cell on a conveyor" },
-  stats: [
-    { value: "40+", label: "Equipment makers" },
-    { value: "120+", label: "Machine programs" },
-    { value: "98%", label: "On-time builds" },
-    { value: "30%", label: "Fewer ECO delays" },
-  ],
   challenges: {
     title: ["Long-lived machines.", "Short lead times."],
     lede: "Industrial equipment ships in low volumes, runs for decades and changes per customer. These are the seams OpenPlan keeps closed.",
@@ -35,12 +29,12 @@ const config: IndustryConfig = {
     ],
   },
   programs: {
-    title: ["Machines that", "made it to the floor."],
-    lede: "How equipment teams use OpenPlan to keep design and shop floor in step.",
+    title: ["Machine programs,", "run end to end."],
+    lede: "Example programs, and what OpenPlan keeps connected in each.",
     items: [
-      { title: "Smart factory cell", description: "Coordinated robotics, conveyors and vision inspection for a fully automated assembly cell.", metrics: [{ value: "25%", label: "Faster commissioning" }, { value: "400+", label: "Parts traced" }] },
-      { title: "Packaging machinery", description: "Moved a configure-to-order machine line onto variant BOMs with one change process.", metrics: [{ value: "60+", label: "Variants managed" }, { value: "40%", label: "Fewer ECO delays" }] },
-      { title: "Heavy equipment retrofit", description: "Planned controls upgrades across an installed fleet with full safety traceability.", metrics: [{ value: "150+", label: "Units upgraded" }, { value: "0", label: "Safety findings" }] },
+      { title: "Smart factory cell", description: "Coordinate robotics, conveyors and vision inspection for an automated assembly cell.", metrics: [{ value: "BOM", label: "One structure per cell" }, { value: "Dates", label: "Tied to dependencies" }] },
+      { title: "Packaging machinery", description: "Run each machine configuration as its own project, with parts shared from one catalog.", metrics: [{ value: "Parts", label: "Shared from one catalog" }, { value: "ECO", label: "One process for all" }] },
+      { title: "Heavy equipment retrofit", description: "Plan controls upgrades across an installed fleet with safety requirements traced to each change.", metrics: [{ value: "Specs", label: "Safety requirements traced" }, { value: "Audit", label: "Trail for every change" }] },
     ],
   },
   cta: {

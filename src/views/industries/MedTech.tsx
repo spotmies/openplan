@@ -4,23 +4,17 @@ import IndustryPage, { type IndustryConfig } from "./IndustryPage";
 
 const config: IndustryConfig = {
   crumb: "MedTech",
-  badge: "FDA 21 CFR Part 820 ready",
+  badge: "For teams working to 21 CFR Part 820",
   title: ["Medical devices,", "built for compliance."],
   lede: "Design controls, risk files and the design history file stay linked to the work itself, so your submission is assembled as you build.",
   figure: { key: "medtech", title: "Syringe pump and its DHF" },
-  stats: [
-    { value: "98%", label: "First-pass FDA approval" },
-    { value: "40%", label: "Faster time-to-market" },
-    { value: "2,000+", label: "Regulatory submissions" },
-    { value: "500+", label: "Medical device companies" },
-  ],
   challenges: {
     title: ["Every change", "leaves a record."],
     lede: "Medical device teams work under standards that expect proof at every step. OpenPlan keeps that proof attached to the work.",
     items: [
       { title: "Design controls", description: "Establish design inputs, outputs and verification protocols.", stat: "820", statLabel: "21 CFR" },
       { title: "Risk management", description: "FMEA integration with automated risk scoring and mitigation.", stat: "14971", statLabel: "ISO" },
-      { title: "Quality system", description: "Built-in workflows for ISO 13485 and international regulatory requirements.", stat: "13485", statLabel: "ISO" },
+      { title: "Quality system", description: "Approvals, revisions and test records kept linked, to support the quality system you run under ISO 13485.", stat: "13485", statLabel: "ISO" },
       { title: "Validation", description: "Clinical evidence tracking and regulatory submission prep.", stat: "62304", statLabel: "IEC" },
     ],
   },
@@ -38,9 +32,9 @@ const config: IndustryConfig = {
     title: ["From design input", "to clearance."],
     lede: "The three records every submission depends on, kept current by the work itself.",
     items: [
-      { title: "Design history file", description: "Inputs, outputs, reviews, verification and validation, assembled automatically as the program moves.", metrics: [{ value: "DHF", label: "Auto-generated" }, { value: "100%", label: "Linked" }] },
+      { title: "Design history file", description: "Inputs, outputs, reviews, verification and validation, assembled automatically as the program moves.", metrics: [{ value: "DHF", label: "Auto-generated" }, { value: "Specs", label: "Linked to tests" }] },
       { title: "Risk management file", description: "Hazards, harms and mitigations scored and traced to the requirements that control them.", metrics: [{ value: "FMEA", label: "Integrated" }, { value: "ISO", label: "14971" }] },
-      { title: "Regulatory submission", description: "Clinical evaluation and submission packages built from the same traced records.", metrics: [{ value: "510(k)", label: "Ready" }, { value: "CE", label: "MDR" }] },
+      { title: "Regulatory submission", description: "Clinical evaluation and submission packages built from the same traced records.", metrics: [{ value: "510(k)", label: "Submission records" }, { value: "MDR", label: "Technical file records" }] },
     ],
   },
   cta: {

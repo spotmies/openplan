@@ -10,6 +10,7 @@ import { useNavigate } from "@/lib/router";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BlurReveal, { BlurWords } from "@/components/motion/BlurReveal";
+import Rise from "@/components/motion/Rise";
 import PlanCards, { BillingSwitch, Cross } from "@/components/pricing/PlanCards";
 import {
   PLAN_IDS,
@@ -50,7 +51,7 @@ function SectionHead({ crumb, title, muted, lede }: { crumb: string; title: stri
         </BlurReveal>
         <h2 className="mb-0 mt-7 text-balance text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.04em]">
           <BlurWords text={title} delay={0.05} />{" "}
-          <span className="block text-neutral-400">
+          <span className="block text-neutral-500">
             <BlurWords text={muted} delay={0.15} />
           </span>
         </h2>
@@ -128,7 +129,7 @@ function Comparison({ yearly, onYearlyChange }: { yearly: boolean; onYearlyChang
                 role="tab"
                 aria-selected={on}
                 onClick={() => setMobilePlan(id)}
-                className={`relative h-11 px-1 font-mono text-[10.5px] uppercase tracking-[0.08em] transition-colors ${on ? "text-brand-ink" : "text-neutral-400"}`}
+                className={`relative h-11 px-1 font-mono text-[10.5px] uppercase tracking-[0.08em] transition-colors ${on ? "text-brand-ink" : "text-neutral-500"}`}
               >
                 {plans[id].name}
                 {on && <span aria-hidden className="absolute inset-x-2 bottom-0 h-[2px] bg-brand" />}
@@ -137,7 +138,7 @@ function Comparison({ yearly, onYearlyChange }: { yearly: boolean; onYearlyChang
           })}
         </div>
         <div className={GRID}>
-          <div className="flex items-end px-4 py-4 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-400 md:px-5">Compare plans</div>
+          <div className="flex items-end px-4 py-4 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-500 md:px-5">Compare plans</div>
           {PLAN_IDS.map((id) => {
             const plan = plans[id];
             const hl = id === "proSmall";
@@ -173,7 +174,7 @@ function Comparison({ yearly, onYearlyChange }: { yearly: boolean; onYearlyChang
               <div key={base.label} role="row" className={`${GRID} border-b border-black/[0.06] transition-colors hover:bg-black/[0.015]`}>
                 <div role="rowheader" className="flex flex-col justify-center gap-1 px-4 py-4 md:px-5">
                   <span className="text-[14.5px] leading-snug text-neutral-700">{r.label}</span>
-                  {r.hint && <span className="font-mono text-[11px] tracking-[0.02em] text-neutral-400">{r.hint}</span>}
+                  {r.hint && <span className="font-mono text-[11px] tracking-[0.02em] text-neutral-500">{r.hint}</span>}
                 </div>
                 {PLAN_IDS.map((id) => (
                   <div
@@ -190,7 +191,7 @@ function Comparison({ yearly, onYearlyChange }: { yearly: boolean; onYearlyChang
           </div>
         </Fragment>
       ))}
-      <p className="mb-0 mt-5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-400">
+      <p className="mb-0 mt-5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-500">
         Prices in USD unless noted · Taxes may apply · Compliance packs marked roadmap are not yet available
       </p>
     </div>
@@ -225,7 +226,7 @@ function Faq() {
                 onClick={() => setOpen(on ? -1 : i)}
                 className="flex w-full items-start gap-4 py-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/40 sm:gap-6"
               >
-                <span className={`mt-[6px] font-mono text-[11.5px] tracking-[0.1em] transition-colors duration-300 ${on ? "text-brand" : "text-neutral-400"}`}>
+                <span className={`mt-[6px] font-mono text-[11.5px] tracking-[0.1em] transition-colors duration-300 ${on ? "text-brand" : "text-neutral-500"}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="flex-1 text-[clamp(1.05rem,1.4vw,1.25rem)] font-medium leading-[1.3] tracking-[-0.02em]">{f.q}</span>
@@ -276,17 +277,14 @@ const PricingPage = () => {
             <div className={`${PAD} pb-[clamp(56px,7vw,96px)] pt-[clamp(120px,13vw,176px)]`}>
               <div className="grid items-end gap-x-[clamp(32px,5vw,80px)] gap-y-8 lg:grid-cols-2">
                 <div>
-                  <BlurReveal>
+                  <Rise>
                     <Crumb label="Pricing" />
-                  </BlurReveal>
+                  </Rise>
                   <h1 className="mb-0 mt-7 text-balance text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.045em]">
-                    <BlurWords text="Pay for the projects you run." delay={0.05} />{" "}
-                    <span className="block text-neutral-400">
-                      <BlurWords text="Not for seats." delay={0.25} />
-                    </span>
+                    Pay for the projects you run. <span className="block text-neutral-500">Not for seats.</span>
                   </h1>
                 </div>
-                <BlurReveal delay={0.3} className="lg:justify-self-end">
+                <div className="lg:justify-self-end">
                   <p className="m-0 max-w-[42ch] text-pretty text-[17px] leading-[1.55] text-neutral-600">
                     Every plan is priced per active project per month, with AI, storage and users included. Start free and
                     add projects as your programs grow.
@@ -294,12 +292,12 @@ const PricingPage = () => {
                   <div className="mt-6">
                     <BillingSwitch yearly={yearly} onChange={setYearly} />
                   </div>
-                </BlurReveal>
+                </div>
               </div>
 
-              <BlurReveal delay={0.1} y={24} blur={12} className="mt-[clamp(48px,6vw,80px)]">
+              <Rise delay={0.1} className="mt-[clamp(48px,6vw,80px)]">
                 <PlanCards yearly={yearly} detailHref="#compare" />
-              </BlurReveal>
+              </Rise>
             </div>
           </div>
         </section>
@@ -332,7 +330,7 @@ const PricingPage = () => {
               <div className="mt-[clamp(40px,5vw,64px)] grid gap-[clamp(24px,3vw,40px)] lg:grid-cols-2">
                 <BlurReveal y={14} blur={8}>
                   <div className="border border-black/[0.1]">
-                    <div className="flex items-center justify-between border-b border-black/[0.08] px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-400">
+                    <div className="flex items-center justify-between border-b border-black/[0.08] px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-500">
                       <span>What you use</span>
                       <span>Counts as</span>
                     </div>
@@ -362,7 +360,7 @@ const PricingPage = () => {
                 </BlurReveal>
                 <BlurReveal y={14} blur={8} delay={0.08}>
                   <div className="border border-black/[0.1]">
-                    <div className="border-b border-black/[0.08] px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-400">
+                    <div className="border-b border-black/[0.08] px-5 py-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-500">
                       What an allowance gets you (Standard model)
                     </div>
                     <ul className="m-0 list-none p-0">
@@ -370,7 +368,7 @@ const PricingPage = () => {
                         <li key={e.plan} className="border-b border-black/[0.06] px-5 py-5 last:border-b-0">
                           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                             <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-brand-ink">{e.plan}</span>
-                            <span className="font-mono text-[12px] text-neutral-400">{e.allowance}</span>
+                            <span className="font-mono text-[12px] text-neutral-500">{e.allowance}</span>
                           </div>
                           <p className="mb-0 mt-2 text-[17px] leading-snug tracking-[-0.01em] text-brand-ink">{e.actions}</p>
                         </li>
@@ -405,7 +403,7 @@ const PricingPage = () => {
                       key={t.tokens}
                       className={`border-b border-black/[0.1] px-[clamp(20px,2.4vw,32px)] py-8 ${i % 2 === 1 ? "sm:border-l" : ""} ${i > 0 ? "lg:border-l" : ""}`}
                     >
-                      <p className="m-0 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-400">
+                      <p className="m-0 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-500">
                         {String(i + 1).padStart(2, "0")} <span className="text-brand-ink">Pack</span>
                       </p>
                       <p className="mb-0 mt-6 text-[clamp(2.4rem,3.4vw,3.2rem)] font-medium leading-none tracking-[-0.05em] tabular-nums">{t.tokens}</p>
@@ -418,7 +416,7 @@ const PricingPage = () => {
                   ))}
                 </div>
               </BlurReveal>
-              <p className="mb-0 mt-5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-400">
+              <p className="mb-0 mt-5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-500">
                 Accounts lapse after 24 consecutive months of inactivity · Balances are non-refundable
               </p>
             </div>
@@ -433,7 +431,7 @@ const PricingPage = () => {
               <div className="mt-[clamp(40px,5vw,64px)] grid gap-px border border-black/[0.1] bg-black/[0.1] sm:grid-cols-2 lg:grid-cols-4">
                 {billing.map((b, i) => (
                   <BlurReveal key={b.title} y={12} blur={8} delay={i * 0.05} className="bg-white px-6 py-7">
-                    <p className="m-0 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-400">
+                    <p className="m-0 font-mono text-[11.5px] uppercase tracking-[0.1em] text-neutral-500">
                       {String(i + 1).padStart(2, "0")} <span className="text-brand-ink">{b.title}</span>
                     </p>
                     <p className="mb-0 mt-4 text-[15px] leading-[1.6] text-neutral-600">{b.body}</p>
@@ -455,7 +453,7 @@ const PricingPage = () => {
                   </BlurReveal>
                   <h2 className="mb-0 mt-7 text-balance text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.04em]">
                     <BlurWords text="Pricing," delay={0.05} />{" "}
-                    <span className="block text-neutral-400">
+                    <span className="block text-neutral-500">
                       <BlurWords text="answered." delay={0.15} />
                     </span>
                   </h2>
@@ -479,7 +477,7 @@ const PricingPage = () => {
                 </p>
                 <h2 className="mb-0 mt-7 text-balance text-[clamp(2rem,3.6vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.04em]">
                   Governance, scale and a partner in the rollout.{" "}
-                  <span className="text-white/45">Priced for your programs.</span>
+                  <span className="text-white/55">Priced for your programs.</span>
                 </h2>
                 <p className="mb-0 mt-6 max-w-[56ch] text-[16px] leading-[1.6] text-white/60">
                   15 projects, 150 users and 600M tokens included. SAML and SCIM, a 99.9% uptime SLA, a named CSM and

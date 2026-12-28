@@ -7,7 +7,7 @@ import { PREVIEW_COOKIE } from "@/lib/blog/preview";
 
 // Drafts are never cached or indexed.
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Preview | OpenPlan Blog", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Preview | OpenPlan AI Blog", robots: { index: false, follow: false } };
 
 export default async function BlogPreviewPage({ params }: PageProps<"/blog/preview/[id]">) {
   const { id } = await params;

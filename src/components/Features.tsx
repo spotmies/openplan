@@ -33,7 +33,7 @@ const features = [
   },
   {
     title: "ISO Standards",
-    description: "Compliance templates and automated reporting for ISO 9001, ISO 13485 and more.",
+    description: "Approvals, revision history and exports that help you prepare for ISO 9001 and ISO 13485 audits.",
   },
   {
     title: "Team Collaboration",
@@ -126,7 +126,7 @@ const Features = () => {
         {/* Header */}
         <div className="mx-auto max-w-[760px] text-center">
           <BlurReveal>
-            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-neutral-400">the platform</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-neutral-500">the platform</p>
           </BlurReveal>
           <h2 className="mt-5 text-balance text-4xl font-medium leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-[3.6rem]">
             <BlurWords text="Everything you need in" delay={0.05} />{" "}
@@ -179,7 +179,7 @@ const Features = () => {
                     >
                       <span
                         className={`mt-1 w-7 shrink-0 font-mono text-[12px] tabular-nums transition-colors duration-500 ${
-                          on ? "text-brand" : "text-neutral-400"
+                          on ? "text-brand" : "text-neutral-500"
                         }`}
                       >
                         {String(i + 1).padStart(2, "0")}
@@ -192,20 +192,19 @@ const Features = () => {
                         >
                           {f.title}
                         </span>
-                        {compact ? (
-                          <span
-                            className={`block pt-2 text-[15px] leading-relaxed transition-colors duration-500 ${
-                              on ? "text-neutral-600" : "text-neutral-400"
-                            }`}
-                          >
-                            {f.description}
-                          </span>
-                        ) : null}
+                        {/* phones: every description, in the server HTML too */}
+                        <span
+                          className={`block pt-2 text-[15px] leading-relaxed transition-colors duration-500 lg:hidden ${
+                            on ? "text-neutral-600" : "text-neutral-500"
+                          }`}
+                        >
+                          {f.description}
+                        </span>
                         <AnimatePresence initial={false}>
                           {!compact && on && (
                             <motion.span
                               key="desc"
-                              className="block overflow-hidden"
+                              className="hidden overflow-hidden lg:block"
                               initial={{ height: 0, opacity: 0, filter: "blur(6px)" }}
                               animate={{ height: "auto", opacity: 1, filter: "blur(0px)" }}
                               exit={{ height: 0, opacity: 0, filter: "blur(6px)" }}

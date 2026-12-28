@@ -21,7 +21,7 @@ export function LegalSection({ n, title, children }: { n: number; title: string;
     <BlurReveal y={12} blur={8}>
       <section className="grid gap-3 border-t border-white/[0.1] pt-5 md:grid-cols-[minmax(220px,0.36fr)_minmax(0,1fr)] md:gap-10">
         <div>
-          <span className="font-mono text-[13px] tracking-[0.04em] text-[#3d6bff]">{String(n).padStart(2, "0")}</span>
+          <span className="font-mono text-[13px] tracking-[0.04em] text-[#5C84FF]">{String(n).padStart(2, "0")}</span>
           <h2 className="m-0 mt-2 text-[22px] font-normal leading-[1.2] tracking-[-0.025em] text-white sm:text-[24px]">{title}</h2>
         </div>
         <div className={`min-w-0 space-y-4 ${PROSE}`}>
@@ -84,7 +84,7 @@ export function LegalNotes({ title, items }: { title: string; items: ReactNode[]
         <ul className="m-0 list-none divide-y divide-white/[0.06] p-0">
           {items.map((item, i) => (
             <li key={i} className="flex gap-4 px-5 py-4 text-[15px] leading-[1.6] text-white/65 sm:text-[16px]">
-              <span className="mt-[3px] shrink-0 font-mono text-[12px] text-white/35">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mt-[3px] shrink-0 font-mono text-[12px] text-white/55">{String(i + 1).padStart(2, "0")}</span>
               <span>{item}</span>
             </li>
           ))}

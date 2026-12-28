@@ -204,7 +204,7 @@ const Waitlist = () => {
               <div className="pt-4 border-t border-border/40">
                 <p className="text-[11px] sm:text-xs text-muted-foreground">
                   Already have an account?{" "}
-                  <a href="/contact" className="text-primary hover:underline">
+                  <a href="/contact" className="text-primary underline decoration-white/30 underline-offset-4 hover:decoration-white">
                     Contact us
                   </a>
                 </p>

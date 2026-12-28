@@ -69,7 +69,7 @@ export default function NewsletterForm({ source = "blog" }: { source?: string })
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@company.com"
-              className="h-11 flex-1 border border-white/15 bg-white/[0.03] px-3.5 text-[15px] text-white outline-none placeholder:text-white/35 focus:border-brand"
+              className="h-11 flex-1 border border-white/15 bg-white/[0.03] px-3.5 text-[15px] text-white outline-none placeholder:text-white/55 focus:border-brand"
             />
             <button
               type="submit"
@@ -86,7 +86,7 @@ export default function NewsletterForm({ source = "blog" }: { source?: string })
               {error}
             </p>
           )}
-          <p className="text-[12px] text-white/35">
+          <p className="text-[12px] text-white/55">
             By subscribing you agree to receive these emails. See our{" "}
             <a href="/privacy" className="underline hover:text-white/60">
               privacy notice

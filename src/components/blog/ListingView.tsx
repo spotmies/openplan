@@ -41,7 +41,7 @@ export default function ListingView({
       />
       <section>
         <div className={`${FRAME} ${PAD} pb-12 pt-28 md:pb-16 md:pt-36`}>
-          <nav aria-label="Breadcrumb" className={`mb-8 ${MONO_LABEL} text-white/45`}>
+          <nav aria-label="Breadcrumb" className={`mb-8 ${MONO_LABEL} text-white/55`}>
             <Link href="/blog" className="hover:text-white">
               ← All articles
             </Link>
@@ -61,7 +61,7 @@ export default function ListingView({
           {list.data.length ? (
             <PostGrid posts={list.data} />
           ) : (
-            <div className={`border border-dashed border-white/15 p-10 text-center ${MONO_LABEL} text-[12px] text-white/45`}>No articles here yet.</div>
+            <div className={`border border-dashed border-white/15 p-10 text-center ${MONO_LABEL} text-[12px] text-white/55`}>No articles here yet.</div>
           )}
           <Pagination meta={list.meta} basePath={path} />
         </div>
