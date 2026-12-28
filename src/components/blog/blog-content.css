@@ -122,6 +122,60 @@
 }
 .blog-prose .blog-cta-button:hover { background: #2448e6; }
 
+.blog-prose .blog-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1rem;
+  margin-top: 2em;
+  margin-bottom: 2em;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0d0d0e;
+  padding: 1rem 1.1rem;
+}
+.blog-prose .blog-file + .blog-file { margin-top: -1em; }
+.blog-prose .blog-file-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: rgba(47, 91, 255, 0.14);
+  color: #7c9bff;
+}
+.blog-prose .blog-file-text { flex: 1 1 10rem; min-width: 0; }
+.blog-prose .blog-file-name { color: #fff; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.blog-prose .blog-file-details {
+  margin-top: 0.25rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+.blog-prose .blog-file-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  height: 2.75rem;
+  padding: 0 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.blog-prose .blog-file-button:hover { background: #2f5bff; border-color: #2f5bff; }
+@media (max-width: 639px) {
+  .blog-prose .blog-file-button { width: 100%; }
+}
+
 .blog-prose .blog-embed-card {
   position: relative;
   display: block;
